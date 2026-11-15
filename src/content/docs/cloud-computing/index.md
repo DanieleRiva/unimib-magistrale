@@ -6,7 +6,7 @@ description: Notes and material for the Cloud Computing course - UNIMIB Master's
 Notes for the **Cloud Computing** course of the Master's degree in Computer Science at UNIMIB, academic year 2026/2027. Lecturers: **Flavio De Paoli** and **Michele Ciavotta**, lab coordination: **Federica Filippini**.
 
 :::tip
-Lectures and exam are in English, so these notes are in English too, following the slides' wording. Browse the lessons from the **sidebar**. The [exam preparation](./esami/) page explains how to answer the open questions on Dockerfiles and Compose files.
+Lectures and exam are in English, so these notes are in English too, following the slides' wording. Browse the lessons from the **sidebar**. The [exam preparation](./esami/) page explains how to answer the open questions on Dockerfiles and Compose files, and the [Dockerfile](./esami/dockerfile-exam-practice/) and [Compose](./esami/compose-exam-practice/) practice pages go through all the official examples.
 :::
 
 ## Course Content

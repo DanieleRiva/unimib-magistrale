@@ -54,7 +54,7 @@ In entrambi i casi il flusso parte da un evento: l'utente clicca, viene eseguito
 
 **Voto finale = prova scritta + progetto finale (se consegnato) + eventuale integrazione orale.**
 
-Il **primo appello** si svolge con **prove in itinere**: una prima parte verso **metà novembre** e una seconda a **inizio gennaio**. Le date precise non sono nel materiale disponibile.
+Il **primo appello** si svolge con **prove in itinere**: la prima il **16/11/2026**, la seconda a **inizio gennaio**, con data ancora da confermare.
 
 La frequenza è **fortemente auspicata**, per l'eterogeneità delle preparazioni e la mancanza di un libro di testo unico.
 

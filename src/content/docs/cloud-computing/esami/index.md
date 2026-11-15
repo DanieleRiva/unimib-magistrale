@@ -1,6 +1,6 @@
 ---
 title: Exam Preparation
-description: Exam structure, method to comment on Dockerfiles and Compose files, common mistakes and review checklist.
+description: Exam structure, the official Dockerfile and Compose practice PDFs, method to comment on them, common mistakes and review checklist.
 sidebar:
   order: 1
 ---
@@ -17,7 +17,14 @@ The written exam covers **lectures and lab**, with questions on concepts and sim
 
 Full rules and dates are on the [course page](../). A [past partial exam](./past-partial-exam/) with explained solutions shows what the questions look like.
 
-The official examples show that at least one kind of open question is: **"Comment adequately on the following DOCKERFILE / DOCKER COMPOSE file"**. On e-learning there are also self-assessment quizzes (Virtualization, Cloud Computing, IaaS, PaaS, Serverless) and a sample of mixed questions, which covers another course and is only useful to see the format.
+The official examples show that at least one kind of open question is: **"Comment adequately on the following DOCKERFILE / DOCKER COMPOSE file"**. The teachers published two practice PDFs for it, each with real-world files and statement-by-statement model answers. They are the most important material for the open questions, and each has its own page:
+
+| Official PDF | Page | Content |
+| --- | --- | --- |
+| `dockerfile-example-exam.pdf` | [Dockerfile Exam Practice](./dockerfile-exam-practice/) | 6 Dockerfiles: BusyBox, Traefik, HTTP Echo, Evennia, HAProxy, Go multi-stage |
+| `compose-exam.pdf` | [Compose Exam Practice](./compose-exam-practice/) | 7 Compose files: Flask + Redis, NGINX + Go, Prometheus + Grafana, React + Express + MongoDB, Nextcloud, Traefik, Pi-hole |
+
+The method below is the one those model answers follow. On e-learning there are also self-assessment quizzes (Virtualization, Cloud Computing, IaaS, PaaS, Serverless) and a sample of mixed questions, which covers another course and is only useful to see the format.
 
 ## How to Comment on a Dockerfile
 
@@ -29,7 +36,7 @@ The method of the official solutions is **line by line**: for each instruction, 
 4. **Points of attention**. Close with what the file does *not* do: without `USER` it runs as root, a commented instruction has no effect, external files must be in the context.
 
 :::note[Sample comment]
-Given this Dockerfile, inspired by the official examples:
+Given this Dockerfile, a simplified version of [Example 2 (Traefik)](./dockerfile-exam-practice/#example-2-traefik-platform-arguments-and-a-volume) of the official PDF:
 
 ```dockerfile
 # syntax=docker/dockerfile:1
@@ -53,6 +60,7 @@ ENTRYPOINT ["/app"]
 | `VOLUME` | Declares a mount point. Without an external mount, Docker creates an **anonymous** volume |
 | `ENTRYPOINT` | Starts `/app` in exec form, and `docker run` arguments are appended to it |
 
+All six official Dockerfiles, from the minimal BusyBox to the Go multi-stage build, are commented on the [Dockerfile Exam Practice](./dockerfile-exam-practice/) page.
 :::
 
 ### Details That Make the Difference
@@ -82,7 +90,7 @@ Same method, element by element, service by service.
 4. **Points of attention**: `depends_on` does not wait for readiness, plain-text passwords, non-persisted data, exposed Docker socket.
 
 :::note[Sample comment]
-Given this file, the Lab 6 exercise:
+Given this file, the Lab 6 exercise and the first half of [Example 3 (Prometheus and Grafana)](./compose-exam-practice/#example-3-prometheus-and-grafana-two-storage-mechanisms) of the official PDF:
 
 ```yaml
 services:
@@ -112,6 +120,7 @@ volumes:
 | `prom_data:...` | **Named volume** managed by Docker, for the data. Survives `down`, not `down -v` |
 | `volumes` at the bottom | Declares the volume. Its real name has the project prefix |
 
+All seven official Compose files are commented on the [Compose Exam Practice](./compose-exam-practice/) page, with a topology drawing for the ones with several networks.
 :::
 
 ### Details That Make the Difference
@@ -139,7 +148,7 @@ If the file has several networks, draw who is where. A service on two networks t
 
 ## Mistakes to Avoid
 
-The official solutions end with these points, the most common misconceptions:
+The [Dockerfile practice PDF](./dockerfile-exam-practice/#mistakes-to-avoid) ends with these points, the most common misconceptions. The Compose ones are on the [Compose Exam Practice](./compose-exam-practice/#mistakes-to-avoid) page.
 
 - `RUN` acts at **build time**, `CMD` and `ENTRYPOINT` configure the **start**.
 - `COPY` reads from the **build context**, not from the Dockerfile's directory. `COPY --from` reads from a stage or an image.

@@ -162,6 +162,14 @@ const sidebarCorsi = [
                         label: 'Past Partial Exam',
                         link: '/cloud-computing/esami/past-partial-exam/'
                     },
+                    {
+                        label: 'Dockerfile Exam Practice',
+                        link: '/cloud-computing/esami/dockerfile-exam-practice/'
+                    },
+                    {
+                        label: 'Compose Exam Practice',
+                        link: '/cloud-computing/esami/compose-exam-practice/'
+                    },
                 ]
             },
         ]
