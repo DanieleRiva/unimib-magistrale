@@ -8,7 +8,7 @@ sidebar:
 :::note[About this exam]
 This is the first partial exam of a previous year. The format was different from this year's (14 multiple-choice questions instead of 10, plus 2 open questions), and a few topics have changed:
 
-- **Docker Swarm**, REST, caching and microservices appear in it. This year Swarm is replaced by Kubernetes, and the microservices slides are not available yet, so those questions have **no matching page in these notes**. Their solutions are marked **Not in the notes** and are based on general knowledge.
+- **Docker Swarm**, REST, caching and microservices appear in it. This year Swarm is replaced by Kubernetes, and **microservices are in the second partial**: questions 13 and Open Question 2 are good practice for it. Solutions marked **Not in the notes** are on topics without a matching page and are based on general knowledge.
 - Theory on virtualization, AWS, Auto Scaling, PaaS and Serverless does not appear here, but it is part of this year's program.
 :::
 
@@ -193,9 +193,9 @@ This is the first partial exam of a previous year. The format was different from
 - d. Members of a development team aren't as knowledgeable
 
 <details>
-<summary>Solution (not in the notes)</summary>
+<summary>Solution</summary>
 
-**c.** All three are common reasons to avoid microservices: an organization not ready for the design, starting without a monolith to split (it is usually advised to start with a monolith and extract services later), and a team without enough experience.
+**c.** All three are common reasons to avoid microservices: an organization not ready for the design, starting without a monolith to split (it is usually advised to start with a monolith and extract services later), and a team without enough experience. See [When to Use Microservices](../../teoria/09-microservices/#when-to-use-microservices).
 
 </details>
 
@@ -284,8 +284,8 @@ If this year's exam has a similar question, it will most likely be about a Compo
 
 > Provide a concise description of the microservices principles and architecture. Discuss the issues of data management and scalability in comparison with the monolithic architecture.
 
-:::caution[Not in the notes yet]
-The microservices slides are not available yet. This model answer is built from an answer found together with the exam, translated and reorganized. Check it against the slides when they arrive.
+:::note[Topic of the second partial]
+This model answer is built from an answer found together with the exam, translated and reorganized. It agrees with this year's slides. For more detail see [Microservices](../../teoria/09-microservices/#data-and-scalability-compared), and for the solutions to the data problems (saga, CQRS) see [Data Patterns](../../teoria/10-microservices-patterns/#data-patterns).
 :::
 
 <details>

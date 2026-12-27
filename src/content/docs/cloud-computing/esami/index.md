@@ -24,6 +24,8 @@ The official examples show that at least one kind of open question is: **"Commen
 | `dockerfile-example-exam.pdf` | [Dockerfile Exam Practice](./dockerfile-exam-practice/) | 6 Dockerfiles: BusyBox, Traefik, HTTP Echo, Evennia, HAProxy, Go multi-stage |
 | `compose-exam.pdf` | [Compose Exam Practice](./compose-exam-practice/) | 7 Compose files: Flask + Redis, NGINX + Go, Prometheus + Grafana, React + Express + MongoDB, Nextcloud, Traefik, Pi-hole |
 
+For the **second partial** (13 January 2027) there is the [Second Partial Practice](./second-partial-practice/) page, with questions written for these notes and commented Kubernetes manifests.
+
 The method below is the one those model answers follow. On e-learning there are also self-assessment quizzes (Virtualization, Cloud Computing, IaaS, PaaS, Serverless) and a sample of mixed questions, which covers another course and is only useful to see the format.
 
 ## How to Comment on a Dockerfile
@@ -146,6 +148,35 @@ All seven official Compose files are commented on the [Compose Exam Practice](./
 If the file has several networks, draw who is where. A service on two networks talks to both, but **does not act as a router**: services on different networks cannot see each other.
 :::
 
+## How to Comment on a Kubernetes Manifest
+
+There is no official practice PDF for Kubernetes, but the same kind of question is likely in the second partial. The method:
+
+1. **Count the objects**. They are separated by `---`. For each: `kind`, `name` and what it is for.
+2. **Follow the labels**. `selector` of the Service → labels of the Pod template → `selector` of the Deployment. If they do not match, say so: it is the most common error.
+3. **Say what is created**. A Deployment with `replicas: 3` gives 1 Deployment, 1 ReplicaSet, 3 Pods.
+4. **Follow the ports**. Client → `port` of the Service → `targetPort` → port of the container.
+5. **Follow the data**. `volumeMounts` → `volumes` → PVC → StorageClass. What survives the deletion of the Pod?
+6. **Points of attention**. Requests and limits, probes, image tag, passwords, single replica.
+
+| Element | What to point out |
+| --- | --- |
+| `selector.matchLabels` | Must match the labels of the template |
+| `requests` / `limits` | The first is for the scheduler, the second is the maximum at runtime |
+| `readinessProbe` / `livenessProbe` | Out of the Service / container restarted |
+| `type: ClusterIP`, `NodePort`, `LoadBalancer` | Internal / on every node / external load balancer |
+| `clusterIP: None` | Headless: the DNS returns the IPs of the Pods |
+| `strategy: Recreate` | Downtime, but never two versions together |
+| `maxSurge`, `maxUnavailable` | Calculate minimum and maximum number of Pods |
+| `initContainers` | Run in order **before** the application, then end |
+| Two `containers` | Same IP and volumes: say which pattern it is |
+| `emptyDir` | Lost with the Pod |
+| `volumeClaimTemplates` | One PVC **per Pod**, only in StatefulSets |
+| `Secret` | base64, **not** encryption |
+| `image: x` without a tag | Implicitly `latest`: not reproducible |
+
+Three complete examples are on the [Second Partial Practice](./second-partial-practice/#commented-manifests) page.
+
 ## Mistakes to Avoid
 
 The [Dockerfile practice PDF](./dockerfile-exam-practice/#mistakes-to-avoid) ends with these points, the most common misconceptions. The Compose ones are on the [Compose Exam Practice](./compose-exam-practice/#mistakes-to-avoid) page.
@@ -178,6 +209,22 @@ The [Dockerfile practice PDF](./dockerfile-exam-practice/#mistakes-to-avoid) end
 - [ ] Web and worker roles, throttling, lock-in
 - [ ] Serverless, FaaS, cold start, anti-pattern
 
+**Theory, second partial**
+
+- [ ] Service, value co-creation, service system
+- [ ] SOA, ESB, and differences from microservices
+- [ ] Monolith: pros and cons. Characteristics of microservices
+- [ ] When **not** to use microservices
+- [ ] Decomposition by business capability and by subdomain
+- [ ] API gateway, service discovery, circuit breaker
+- [ ] Database per service, saga, CQRS, event sourcing
+- [ ] Synchronous and asynchronous communication, broker and brokerless
+- [ ] DevOps, CI vs continuous delivery vs continuous deployment, IaC
+- [ ] DataOps and MLOps, and how they differ from DevOps
+- [ ] Edge, fog, cloud: differences and reasons
+- [ ] IoT vs WoT, MQTT, CoAP, HTTP
+- [ ] Thing Description, semantic web, JSON-LD
+
 **Lab**
 
 - [ ] Namespaces and cgroups
@@ -189,4 +236,16 @@ The [Dockerfile practice PDF](./dockerfile-exam-practice/#mistakes-to-avoid) end
 - [ ] Multi-stage builds
 - [ ] CNM and network drivers, DNS on user-defined networks
 - [ ] Compose and `depends_on`
+
+**Lab, second partial**
+
 - [ ] Kubernetes architecture, desired state, Pods and Services
+- [ ] Deployment, ReplicaSet, rolling update and rollback
+- [ ] Probes, requests and limits, why a Pod is `Pending`
+- [ ] nodeSelector, affinity, taints, DaemonSet
+- [ ] PV, PVC, StorageClass, access modes, reclaim policy
+- [ ] StatefulSet and headless Service. ConfigMap and Secret
+- [ ] HPA, VPA, KEDA, Cluster Autoscaler
+- [ ] CRD, custom controller, operator
+- [ ] Init container, sidecar, ambassador, adapter
+- [ ] Blue/green. Ingress and Ingress controller

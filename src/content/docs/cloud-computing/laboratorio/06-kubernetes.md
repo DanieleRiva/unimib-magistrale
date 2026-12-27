@@ -1,12 +1,18 @@
 ---
-title: Kubernetes
+title: "Kubernetes: Introduction"
 description: Lab 8 - orchestration, control plane and worker architecture, desired state, Pods, ConfigMaps, Services, DNS and minikube-cloud-lab.
 sidebar:
   order: 6
 ---
 
 :::note[Numbering]
-The slides are titled *Lab session 8*, the file is `Inf08`, and on e-learning the resource is *Lab. Topic 7: Kubernetes 1*: it is the same material. Since it is the first Kubernetes lecture, more are likely to follow.
+The slides are titled *Lab session 8*, the file is `Inf08`, and on e-learning the resource is *Lab. Topic 7: Kubernetes 1*: it is the same material. It is the first of five lectures on Kubernetes, all part of the second partial:
+
+1. This page: architecture, Pods, Services
+2. [Deployments and Scheduling](../07-kubernetes-deployments/)
+3. [Storage and StatefulSets](../08-kubernetes-storage-statefulset/)
+4. [Autoscaling and Operators](../09-kubernetes-autoscaling-operators/)
+5. [Container Patterns and Ingress](../10-kubernetes-patterns-ingress/)
 :::
 
 ## Where Are We?
@@ -299,7 +305,7 @@ A Service also resolves by `my-svc` and `my-svc.my-namespace`: from a Pod in `de
 git clone https://github.com/miciav/minikube-cloud-lab.git
 cd minikube-cloud-lab
 source scripts/configure.sh   # again in every new terminal
-docker compose up -d
+labcompose up -d cloud       # starts the simulated cloud
 
 cloud clusters create lab --machine-type lab-small --min-nodes 1 --max-nodes 3
 cloud clusters get-credentials lab
@@ -307,7 +313,7 @@ kubectl get nodes
 
 # end of lab
 cloud clusters delete lab
-docker compose down
+labcompose down -v
 ```
 
 `kubectl` reads credentials from **kubeconfig** (`~/.kube/config`), and the active **context** selects cluster and user. **Authentication** identifies you, **RBAC** controls access. Keep credentials private and out of Git.

@@ -170,7 +170,17 @@ const sidebarCorsi = [
                         label: 'Compose Exam Practice',
                         link: '/cloud-computing/esami/compose-exam-practice/'
                     },
+                    {
+                        label: 'Second Partial Practice',
+                        link: '/cloud-computing/esami/second-partial-practice/'
+                    },
                 ]
+            },
+
+            {
+                label: '🚀 Final Project',
+                collapsed: true,
+                autogenerate: { directory: 'cloud-computing/progetto' }
             },
         ]
     },
