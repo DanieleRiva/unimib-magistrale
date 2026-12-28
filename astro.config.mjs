@@ -207,6 +207,17 @@ const sidebarCorsi = [
                 collapsed: true,
                 autogenerate: { directory: 'applicazioni-web-progettazione-e-sviluppo/esercizi' }
             },
+
+            {
+                label: '📝 Esame',
+                collapsed: true,
+                autogenerate: { directory: 'applicazioni-web-progettazione-e-sviluppo/esami' }
+            },
+
+            {
+                label: '🚀 Progetto Facoltativo',
+                link: '/applicazioni-web-progettazione-e-sviluppo/progetto/'
+            },
         ]
     }
 ];

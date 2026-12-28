@@ -10,7 +10,7 @@ sidebar:
 Progettare e realizzare il gioco del 15: 15 tessere numerate in una griglia 4x4, con uno spazio vuoto. Cliccando una tessera vicina allo spazio la si sposta, fino a riordinarle.
 
 :::note[Assegnamento]
-Il materiale del corso contiene la consegna e il programma di partenza, ma non una soluzione. Questa pagina riporta la traccia, chiarisce i passaggi e propone una possibile soluzione del passo centrale.
+Il codice dei passi 2 e 3 è una mia soluzione. La soluzione ufficiale, disponibile su e-learning, è riassunta [più avanti](#la-soluzione-ufficiale). La versione a componenti è nel [Gioco del 15 con React](../06-gioco-del-15-react/).
 :::
 
 ## L'Idea di Fondo
@@ -165,6 +165,23 @@ function init() {
 ```
 
 Il mescolamento evita i duplicati, che si avrebbero estraendo ogni numero a caso. In un caso su due la sequenza è risolvibile, quindi bastano pochi tentativi.
+
+## La Soluzione Ufficiale
+
+Segue la stessa idea, con una divisione diversa in funzioni:
+
+| Funzione | Compito |
+| --- | --- |
+| `getNeighbourhoods(name)` | Dal nome `"rc"` ricava gli **id dei vicini**, tenendo conto dei bordi |
+| `myMove` | Gestore del click: cerca lo spazio vuoto tra i vicini |
+| `move(from, to)` | Scambia label e visibilità di due bottoni |
+| `init()` | Genera una sequenza, e se non è risolvibile **richiama se stessa** |
+| `inOrder()` | Controlla se le tessere sono in ordine, e mostra "You win!" |
+
+:::caution[Due difetti]
+- Il contatore aumenta a **ogni click**, anche se la tessera non è vicina allo spazio. Va incrementato solo dopo uno spostamento, come nel Passo 2.
+- Il ciclo `for (b of ...)` non dichiara `b`, che diventa una variabile globale: serve `const b`.
+:::
 
 ## Esercizi Aggiuntivi
 

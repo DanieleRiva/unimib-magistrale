@@ -43,6 +43,7 @@ The course covers models and technologies to design, develop and manage cloud ap
 | [Docker: Dockerfile and Build](./laboratorio/03-dockerfile-e-build/) | Lab 3 | Instructions, multi-stage |
 | [Docker: Networking](./laboratorio/04-docker-networking/) | Lab 4 | CNM, drivers, DNS |
 | [Docker: Compose](./laboratorio/05-docker-compose/) | Labs 5-6 | Multi-service |
+| [Docker: Exercise Files Explained](./laboratorio/05b-docker-exercise-files/) | Labs 2, 3 and 5, zip files | Flask, Django, WordPress, Spring Boot |
 | [Kubernetes: Introduction](./laboratorio/06-kubernetes/) | Lab Topic 7 | Architecture, Pods, Services |
 | [Kubernetes: Deployments](./laboratorio/07-kubernetes-deployments/) | Lab Topic 8 | ReplicaSet, scheduling, rolling update, DaemonSet |
 | [Kubernetes: Storage](./laboratorio/08-kubernetes-storage-statefulset/) | Lab Topic 9 | PV, PVC, Secret, StatefulSet |
@@ -71,7 +72,7 @@ If you are not satisfied with the grade, you can ask for an **oral exam on the w
 
 The written exam of the first session can be taken as **two partial exams**, each with open and multiple-choice questions, worth **33 points**:
 
-- You need at least **15** in the first to take the second.
+- You need at least **15** in the first to take the second, according to the course presentation. The [official syllabus](https://elearning.unimib.it/course/info.php?id=68848) says **18**.
 - The written grade is the **average** of the two.
 - **There are no make-up exams.**
 
@@ -83,14 +84,20 @@ The sources do not say whether lab and project points also add to the 33-point p
 
 ### Dates
 
-| Session | Date |
-| --- | --- |
-| First partial exam | 16/11/2026 (done) |
-| **Second partial exam** | **13/01/2027** |
-| Session 2 (full written exam) | 28/01/2027 |
-| [Final project](./progetto/) deadline | 01/02/2027 |
-| Session 3 (full written exam) | 17/02/2027 |
-| Sessions 4, 5, 6 | To be defined |
+| Session | Date and time | Enrolment |
+| --- | --- | --- |
+| First partial exam | 16/11/2026 (done) | |
+| **Second partial exam** | **13/01/2027**, 14:00 | 14/12/2026 - **10/01/2027** |
+| Session 2 (full written exam) | 28/01/2027, 14:00 | 29/12/2026 - 25/01/2027 |
+| [Final project](./progetto/) deadline | 01/02/2027 | |
+| Session 3 (full written exam) | 17/02/2027, 14:00 | 18/01/2027 - 14/02/2027 |
+| Sessions 4, 5, 6 | To be defined | |
+
+Times and enrolment periods come from the public exam board of *Segreterie online*, checked on 28 December 2026. Always check your own page before enrolling.
+
+:::note[Applicazioni Web]
+The winter sessions of [Applicazioni Web](../applicazioni-web-progettazione-e-sviluppo/esami/) are on the same days, at the same time. With the second partial on 13 January, its full exam can be taken on 28 January or 17 February.
+:::
 
 ## How the Notes Are Organized
 
