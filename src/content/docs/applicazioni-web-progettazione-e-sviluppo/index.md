@@ -50,7 +50,7 @@ In entrambi i casi il flusso parte da un evento: l'utente clicca, viene eseguito
 
 - La **prova scritta** si svolge su piattaforma elettronica, con domande chiuse, domande aperte ed esercizi di progettazione e sviluppo, per un massimo di **30 punti**.
 - Può essere integrata da una **prova orale**, su richiesta del docente o dello studente, che può alzare o abbassare il voto.
-- Un [progetto facoltativo](./progetto/) può dare punti aggiuntivi: **5** secondo la presentazione, che li riserva a chi ha frequentato i laboratori, fino a **4** secondo il [syllabus](https://elearning.unimib.it/course/info.php?id=69139), che non cita la frequenza.
+- Un [progetto facoltativo](./progetto/), da soli o in coppia, vale da **0 a 5 punti** in più. Scadenza: **12 febbraio 2027**.
 
 **Voto finale = prova scritta + progetto (se consegnato) + eventuale integrazione orale.**
 
@@ -67,7 +67,7 @@ Iscrizioni, scelta della data e piano di studio sono nella pagina di [preparazio
 La frequenza è **fortemente auspicata**, per l'eterogeneità delle preparazioni e la mancanza di un libro di testo unico.
 
 :::note[Uso dell'IA]
-È consentita per lo studio e per il progetto. I punti del progetto vengono però assegnati dopo una discussione in presenza del codice: chi non sa motivare le scelte e spiegare il codice perde punti.
+È consentita per lo studio e per il progetto. I punti del progetto vengono però assegnati dopo una discussione in presenza del codice: chi consegna codice senza saperlo spiegare rischia **0 punti**.
 :::
 
 ## Testi di Riferimento

@@ -30,7 +30,7 @@ La data su cui puntare è il **28 gennaio**, con iscrizione dal 29 dicembre al *
 | **Prova scritta** | Su piattaforma elettronica, massimo **30 punti** |
 | **Tipi di domanda** | Chiuse, aperte, ed **esercizi di progettazione e sviluppo** |
 | **Orale** | Possibile, su richiesta del docente o dello studente. Può alzare **o abbassare** il voto |
-| **Progetto** | Facoltativo, punti aggiuntivi: vedi [Progetto](../progetto/) |
+| **Progetto** | Facoltativo, da 0 a **5 punti** aggiuntivi, entro il **12 febbraio 2027**: vedi [Progetto](../progetto/) |
 
 > **Voto finale = prova scritta + progetto (se consegnato) + eventuale integrazione orale**
 
@@ -52,13 +52,13 @@ Nei parziali le alternative sono spesso **tutte plausibili**, e una è più corr
 
 Uno schema che funziona quasi sempre: **definizione**, **perché esiste** (il problema che risolve), **come funziona**, **esempio**, **limiti o confronto**. Quattro o cinque frasi precise valgono più di una pagina generica.
 
-## Calendario Fino al 1° Febbraio
+## Calendario Fino al 19 Febbraio
 
-Tre scadenze in 20 giorni: il secondo parziale di Cloud, questo esame e il [progetto di Cloud](../../cloud-computing/progetto/). Il calendario è una **mia proposta**, da adattare.
+Gennaio ha tre scadenze: il secondo parziale di Cloud, questo esame e il [progetto di Cloud](../../cloud-computing/progetto/). Febbraio ne ha due, **entrambe il 12**. Il calendario è una **mia proposta**, da adattare.
 
 | Periodo | Cloud Computing | Applicazioni Web |
 | --- | --- | --- |
-| **29 - 31 dicembre** | Studio. Per il progetto: gruppo registrato, **idea inviata al docente** | Iscrizione al 28 gennaio, quiz di esempio su e-learning per capire il livello |
+| **29 - 31 dicembre** | Studio. Per il progetto: gruppo registrato, **idea inviata al docente** | Iscrizione al 28 gennaio, quiz di esempio su e-learning per capire il livello, **form del progetto** |
 | **1 - 10 gennaio** | **Studio principale**. Iscrizione al parziale entro il **10** | 45 minuti al giorno: blocchi 1 e 2 |
 | **11 - 13 gennaio** | Solo ripasso e domande. **13: parziale** | Niente |
 | **14 - 24 gennaio** | Progetto, un'ora e mezza al giorno | **Studio principale**: blocchi da 3 a 9 |
@@ -66,6 +66,17 @@ Tre scadenze in 20 giorni: il secondo parziale di Cloud, questo esame e il [prog
 | **28 gennaio** | | **Esame**, ore 14:00 |
 | **29 - 31 gennaio** | Progetto a tempo pieno: prova completa, README, slide. **Consegna il 31** | |
 | **1° febbraio** | Scadenza, tenuta come margine | |
+
+Poi, a febbraio. Questa parte è **provvisoria**: dipende da quanto lavoro richiede Architettura del Software.
+
+| Periodo | Architettura del Software | Applicazioni Web |
+| --- | --- | --- |
+| **2 - 6 febbraio** | **Priorità** | [Progetto facoltativo](../progetto/#piano-di-lavoro), circa due ore al giorno |
+| **7 febbraio** | | **Consegna** anticipata |
+| **8 - 11 febbraio** | Tempo pieno. **Consegna l'11** | |
+| **12 febbraio** | Scadenza, tenuta come margine | Scadenza, tenuta come margine |
+| **13 - 18 febbraio** | Preparazione dell'orale | Il 17 c'è il terzo appello, solo se serve |
+| **19 febbraio** | **Orale** | |
 
 :::caution[Il punto critico: 14 - 28 gennaio]
 Dopo l'esame restano solo **tre giorni** per il progetto: bastano per rifinirlo, non per costruirlo. Entro il **24 gennaio** la demo deve già funzionare, anche in forma minima. Se non succede, si **taglia una funzione** del progetto, non lo studio.
@@ -141,7 +152,6 @@ Alcuni argomenti valgono per entrambi: REST, HTTP, JSON e CI/CD. Se li hai studi
 | Dubbio | Perché |
 | --- | --- |
 | **Numero e tipo di domande** dell'esame totale | Non è pubblicato |
-| **Punti e requisiti del progetto** | Le fonti si contraddicono: vedi [Progetto](../progetto/#le-fonti-si-contraddicono) |
 | **Linked Data, RDF e architetture smart** sono da studiare? | Sono nel programma, ma senza slide. Negli appunti c'è solo una [sintesi dell'articolo](../teoria/11-semantic-web/) su e-learning |
 
 :::tip[Il quiz da fare assolutamente]

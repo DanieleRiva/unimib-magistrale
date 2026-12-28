@@ -1,89 +1,185 @@
 ---
 title: Progetto Facoltativo
-description: Regole, punti, requisiti contraddittori, idee, tecnologie, struttura, piano di lavoro e discussione del progetto di Applicazioni Web.
+description: Regole ufficiali, requisiti, punti, scadenza del 12 febbraio 2027, idee con API verificate, piano di lavoro e checklist del progetto di Applicazioni Web.
 sidebar:
   order: 1
 ---
+
+:::note[Fonte]
+Annuncio ufficiale di **Giuseppe Vizzari** per l'a.a. 2026/27, dicembre 2026. Ciò che è un mio consiglio è indicato come tale.
+:::
 
 ## In Breve
 
 | | |
 | --- | --- |
 | **È obbligatorio?** | No, è **facoltativo** |
-| **Che cosa** | Un'applicazione Web, concordata con il docente |
-| **Da soli o in gruppo** | Da soli o **in coppia**. La discussione è **individuale** |
-| **Punti** | Fino a **4 o 5**, le fonti non concordano |
-| **Consegna** | Data **da definire**, orientativamente febbraio 2027 |
-| **IA** | Consentita, ma bisogna saper spiegare il codice |
+| **Scadenza** | **12 febbraio 2027**. Deroghe solo per motivi seri |
+| **Come si aderisce** | Compilando il **form** linkato nell'annuncio, con l'account `@campus.unimib.it`. Le risposte si possono modificare |
+| **Gruppo** | Da soli o in **2**. In due non deve essere doppio, ma curato sotto ogni aspetto |
+| **Punti** | Da **0 a 5**, sommati al voto dello scritto |
+| **Frequenza ai laboratori** | L'annuncio **non la richiede** |
 
-:::caution[Può togliere punti]
-La presentazione dice che, se lo studente non sa motivare le scelte e spiegare il codice consegnato, **saranno sottratti dei punti**.
+## I Requisiti
+
+| Livello | Che cosa |
+| --- | --- |
+| **Obbligatori** | Un **servizio esterno** che fornisca almeno parte dei dati |
+| | Dati visualizzati come **elenco** e come **card** |
+| | Pagina di **dettaglio** del singolo elemento |
+| **Opzionali, ma valutati** | Aspetto grafico almeno accettabile |
+| | **Filtri**, soprattutto nell'elenco |
+| | Uso ragionevole di altre tecnologie, anche non viste a lezione |
+
+:::tip[È lo schema del Pokedex]
+Griglia e tabella, dettaglio, dati da un'API: il [Pokedex](../laboratorio/13-progetto-pokedex/) copre già i tre requisiti obbligatori. Gli mancano proprio i **filtri**, che qui sono valutati.
 :::
 
-## Le Fonti Si Contraddicono
+### Le Parti Avanzate
 
-| | Presentazione, slide 17 | [Syllabus ufficiale](https://elearning.unimib.it/course/info.php?id=69139) |
+Servono a chi vuole un progetto più completo, o a chi ha nel piano di studio **2 CFU aggiuntivi** da coprire:
+
+- altri servizi esterni, per esempio l'[autenticazione con Auth0](../laboratorio/12-deployment-e-autenticazione/#autenticazione-con-auth0)
+- funzioni non banali, come una ricerca con **autocompletamento**
+- dati da **DBpedia o Wikidata**, interrogati con SPARQL ([Semantic Web in Breve](../teoria/11-semantic-web/))
+- un **server di supporto**, proprio o di terze parti come Supabase
+- altre idee, da **concordare prima**.
+
+## Che Cosa Si Consegna
+
+| Elemento | Forma preferita | Alternativa |
 | --- | --- | --- |
-| **Punti** | 5 | Fino a 4 |
-| **Chi può farlo** | "Chi ha **frequentato i laboratori**" | Facoltativo, nessun cenno alla frequenza |
-| **Gruppo** | Non specificato | Da soli o in coppia |
-| **Data** | Orientativamente febbraio 2027 | Non specificata |
+| **Applicazione** | Un **indirizzo** da cui usarla subito | Una build, con istruzioni brevi e chiare per avviarla |
+| **Codice sorgente** | Repository **GitHub** o equivalente | Cartella condivisa in cloud |
+| **Documentazione tecnica** | Nel repository | Allegata o in cloud |
 
-La stessa slide dice anche, in generale, che è possibile svolgere progetti che integrano la prova d'esame. **Se non hai frequentato i laboratori, chiedi conferma prima di iniziare.** Il progetto va comunque concordato con il docente.
+La documentazione deve descrivere l'**organizzazione del progetto**, per facilitare la lettura del codice. Il docente sconsiglia di metterla in una pagina dell'app stessa: si tende a semplificare troppo.
 
-Bozza di messaggio:
+Il repository è anche un **biglietto da visita**: vale la pena curarlo.
 
-```text
-Oggetto: Applicazioni Web - progetto facoltativo
+## I Punti
 
-Buongiorno Professore,
-sosterrò l'esame totale di Applicazioni Web nella sessione invernale e vorrei
-svolgere il progetto facoltativo.
+| Punti | Quando |
+| --- | --- |
+| **5** | Realizzazione fatta molto bene **e documentata** |
+| **0** | Plagio, o codice generato dall'IA senza sapere che cosa si è consegnato |
 
-- Il progetto è aperto anche a chi non ha frequentato i laboratori?
-- Vale fino a 4 punti, come nel syllabus, o fino a 5, come nella presentazione?
-- Qual è la data di consegna, e la discussione può avvenire dopo lo scritto?
+L'annuncio supera i dubbi precedenti: il syllabus parlava di 4 punti, la presentazione di 5 riservati a chi aveva frequentato, con possibili punti sottratti.
 
-La mia idea è (una o due frasi): applicazione React con (API usata), rotte per
-elenco e dettaglio, e (funzione principale).
-
-Può andare bene?
-
-Grazie,
-...
-```
-
-## Che Cosa Ci Si Aspetta
-
-Non esiste un documento di requisiti. L'esempio di riferimento è il [Pokedex](../laboratorio/13-progetto-pokedex/), quindi queste sono le parti che conviene coprire. La tabella è una **mia proposta**.
-
-| Elemento | Priorità | Pagina |
-| --- | --- | --- |
-| Componenti riusabili, props, state | Essenziale | [JSX, Componenti, Props e State](../laboratorio/05-jsx-componenti-props-state/) |
-| Almeno tre rotte, una con parametro, più la 404 | Essenziale | [Routing](../laboratorio/09-routing-in-react/) |
-| Dati da un'API con `fetch`, con caricamento ed errori | Essenziale | [AJAX, Fetch e JSON](../laboratorio/07-ajax-fetch-e-json/) |
-| Rendering condizionale e liste | Essenziale | [Pokedex](../laboratorio/13-progetto-pokedex/#il-rendering-condizionale) |
-| Stile coerente e responsive | Essenziale | [CSS in React](../laboratorio/08-css-in-react/) |
-| Pubblicazione online | Consigliato | [Deployment](../laboratorio/12-deployment-e-autenticazione/) |
-| Separazione tra logica e vista con custom hook | Consigliato | [MVC e MVVM](../laboratorio/11-pattern-mvc-e-mvvm/) |
-| Context per dati globali | Se serve davvero | [useContext](../laboratorio/10-usecontext/) |
-| Persistenza con `localStorage` | Consigliato | [ToDo list](../laboratorio/11-pattern-mvc-e-mvvm/#la-todo-list-mvvm) |
-| Autenticazione, server Express | Extra | [Gestione studenti](../esercizi/08-gestione-studenti/) |
+:::caution[Restano due dubbi]
+- **Discussione**: il [syllabus](https://elearning.unimib.it/course/info.php?id=69139) prevede una discussione **individuale**, la presentazione la vuole in presenza. L'annuncio non dice quando.
+- **Informatica**: il form è intitolato *TTC*. L'annuncio non esclude gli altri corsi di laurea, ma chi è di Informatica può chiedere una conferma rispondendo allo stesso thread.
+:::
 
 ## Idee
 
-| Idea | API | Perché è adatta | Difficoltà |
+Ho provato queste API il 29 dicembre 2026: rispondono, non richiedono una chiave e accettano richieste dal browser ([CORS](../laboratorio/07-ajax-fetch-e-json/#cors)).
+
+| Idea | API | Filtri possibili | Nota |
 | --- | --- | --- | --- |
-| **Catalogo di film** con preferiti | OMDb, TMDB | Ricerca, dettaglio, preferiti salvati | Bassa |
-| **Ricettario** con filtro per ingrediente | TheMealDB | Dati ricchi, immagini, più filtri | Bassa |
-| **Meteo** con città salvate e grafico | Open-Meteo | Non richiede una chiave | Media |
-| **Esploratore di Paesi** con quiz | REST Countries | Ricerca, confronto, logica di gioco | Media |
-| **Gestione di un esame**: argomenti, scadenze, avanzamento | Server Express proprio | Unisce client e server, REST completa | Media-alta |
+| **Catalogo di serie TV** | [TVmaze](https://www.tvmaze.com/api) | Genere, lingua, voto, anno | **La più semplice**: una chiamata restituisce circa 240 serie complete di immagini |
+| **Dispensa e ricette** | [Open Food Facts](https://world.openfoodfacts.org/) | Categoria, allergeni, Nutri-Score | **La più originale**: [spiegata sotto](#esempio-dispensa-e-ricette) |
+| **Ricettario** | [TheMealDB](https://www.themealdb.com/api.php) | Categoria, cucina, ingrediente | Un filtro alla volta sul server, gli altri sul client |
+| **Libreria** | [Open Library](https://openlibrary.org/developers/api) | Autore, anno | Catalogo enorme: ricerca e paginazione. Copertine a volte mancanti |
+| **Galleria d'arte** | [Art Institute of Chicago](https://api.artic.edu/docs/) | Artista, periodo | Molto visiva. Da verificare il caricamento delle immagini |
 
-Prima di scegliere, controlla che l'API sia ancora attiva, gratuita, e che consenta le richieste dal browser ([CORS](../laboratorio/07-ajax-fetch-e-json/#cors)).
+OMDb e TMDB vanno bene, ma richiedono una chiave, che in un'app pubblicata [resta visibile](../laboratorio/12-deployment-e-autenticazione/#i-segreti). **REST Countries** è da evitare: l'indirizzo usato in molti tutorial ora rimanda a un vecchio file.
 
-:::tip[Come scegliere]
-Meglio un'app **piccola e finita**, con una funzione originale, di una grande e incompleta. Alla discussione conta quanto capisci del tuo codice, non quante righe sono.
+### Esempio: Serie TV
+
+| Requisito | Come |
+| --- | --- |
+| Servizio esterno | `https://api.tvmaze.com/shows?page=0` |
+| Card ed elenco | Pulsante che alterna griglia e tabella, con gli **stessi dati** |
+| Dettaglio | Rotta `/shows/:id`, con `https://api.tvmaze.com/shows/{id}?embed=cast` |
+| Filtri | Genere, lingua, voto minimo, testo nel titolo |
+| Un tocco in più | Preferiti in `localStorage` |
+| Extra avanzato | Ideatori della serie da **Wikidata** |
+
+I filtri sono **stato derivato**: non serve un'altra variabile di stato per l'elenco filtrato.
+
+```jsx
+const visible = shows.filter((s) =>
+    (genre === '' || s.genres.includes(genre)) &&
+    (s.rating.average ?? 0) >= minRating &&
+    s.name.toLowerCase().includes(query.toLowerCase())
+);
+```
+
+Per l'extra, TVmaze fornisce il codice IMDb di ogni serie, e Wikidata permette di cercarlo (proprietà `P345`; `P170` è l'autore):
+
+```sparql
+SELECT ?creatorLabel WHERE {
+  ?item wdt:P345 "tt0411008" .
+  ?item wdt:P170 ?creator .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "it,en". }
+}
+```
+
+Per *Lost* restituisce J. J. Abrams, Damon Lindelof e Jeffrey Lieber. È un buon rapporto tra lavoro e risultato: poche righe, e un'opzione avanzata citata nell'annuncio.
+
+I dati di TVmaze sono con licenza CC BY-SA: va **citata la fonte** nell'app.
+
+### Esempio: Dispensa e Ricette
+
+Un'app che sa **che cosa hai in casa** e ti dice che cosa puoi cucinare. A differenza di un ricettario, i dati esterni non sono ricette già pronte, ma **prodotti veri del supermercato**, da [Open Food Facts](https://world.openfoodfacts.org/).
+
+| Requisito | Come |
+| --- | --- |
+| Servizio esterno | Codice a barre o ricerca, e arrivano nome, marca, foto, Nutri-Score, allergeni, calorie |
+| Elenco e card | La **dispensa**: i prodotti che hai in casa |
+| Dettaglio | Valori nutrizionali, allergeni, scadenza, ricette che lo usano |
+| Filtri | Categoria, allergeni, Nutri-Score, in scadenza |
+| Funzione distintiva | Le **tue ricette**, ordinate per ingredienti già in casa, e la **lista della spesa** con quelli mancanti |
+
+| Versione | Che cosa comprende |
+| --- | --- |
+| **1. Minima**, già consegnabile | Ricerca del prodotto, dispensa in elenco e card, dettaglio, filtri |
+| **2. Completa** | Ricette proprie, "che cosa posso cucinare", lista della spesa |
+| **3. Extra** | Scansione con la fotocamera, dispensa condivisa in famiglia con Supabase |
+
+Le due chiamate che servono:
+
+```javascript
+const FIELDS = 'code,product_name,brands,quantity,image_front_small_url,' +
+               'nutriscore_grade,allergens_tags,categories_tags,nutriments';
+
+// un prodotto, dal codice a barre
+const byCode = (code) =>
+    `https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=${FIELDS}`;
+
+// ricerca per nome
+const byName = (text) =>
+    `https://search.openfoodfacts.org/search?q=${encodeURIComponent(text)}&langs=it&page_size=20`;
+```
+
+Provate il 29 dicembre 2026 con prodotti italiani: funzionano senza chiave e dal browser. Per esempio, `8076800195057` sono gli Spaghetti n. 5 Barilla.
+
+:::caution[Che cosa può andare storto]
+- **I dati sono inseriti dagli utenti**: nomi in altre lingue, campi mancanti. Ogni campo va considerato facoltativo.
+- **La ricerca a volte non risponde**: un altro indirizzo di ricerca, `/api/v2/search`, ha dato un errore 503 in una prova su tre. Servono un messaggio chiaro, e il salvataggio dei prodotti già scaricati.
+- **Collegare prodotti e ingredienti** è la parte difficile. "Spaghetti n. 5" non è "pasta": la soluzione semplice è far scegliere all'utente l'ingrediente, quando aggiunge il prodotto.
+- **La fotocamera**: l'API `BarcodeDetector` non è disponibile in tutti i browser, quindi serve una libreria. L'inserimento a mano del codice va previsto comunque.
+:::
+
+I dati sono con licenza ODbL: va **citata la fonte**.
+
+### Next.js o Vite?
+
+L'annuncio ammette tecnologie non viste a lezione, quindi Next.js non è escluso. Partendo da zero conviene però **Vite con React Router**, quello usato nel corso. Per chi conosce già Next.js le differenze sono poche:
+
+| | Next.js | Vite + React Router |
+| --- | --- | --- |
+| **Rotte** | Dalle cartelle in `app/` | Scritte in `<Routes>` |
+| **Parametri** | `[id]` | `:id`, letto con `useParams()` |
+| **Link** | `<Link href>` | `<Link to>` |
+| **Dati** | Anche nei Server Component | Solo nel browser: `useEffect` e `fetch` |
+| **Server** | Incluso | Assente: serve un servizio esterno |
+
+Il punto da ripassare è la riga **Dati**: `useEffect`, dipendenze e cleanup sono centrali nel corso, mentre con Next.js spesso si evitano.
+
+:::note[Ispirarsi a un proprio progetto o a un sito]
+Riprendere idee e funzionalità va bene. Grafica, illustrazioni e testi devono essere propri: il plagio vale 0 punti.
 :::
 
 ## Struttura Consigliata
@@ -103,25 +199,23 @@ Separare i **servizi** ha un vantaggio immediato: se l'API cambia, si modifica u
 
 ## Piano di Lavoro
 
-Circa dieci giornate di lavoro, non per forza consecutive.
+Un piano compatibile con gli [esami di gennaio](../esami/#calendario-fino-al-19-febbraio) e con un secondo progetto, quello di Architettura del Software, in consegna **lo stesso 12 febbraio**. Per questo la consegna qui è anticipata al **7**, e il tempo previsto è di circa **due ore al giorno**: Architettura è un esame, questo dà punti extra.
 
-| Fase | Giorni | Risultato |
-| --- | --- | --- |
-| **1. Accordo** | Prima di tutto | Idea approvata, data nota |
-| **2. Progettazione** | 1 | Schizzo delle pagine, elenco di componenti, stato e rotte |
-| **3. Scheletro** | 1 | Vite, repository Git, rotte vuote, **primo deployment** |
-| **4. Dati** | 2 | `fetch`, caricamento, errori |
-| **5. Funzioni principali** | 3 | L'app fa ciò che deve |
-| **6. Rifinitura** | 1-2 | Stile, schermi piccoli, casi limite |
-| **7. Consegna** | 1 | README, pulizia, prova della discussione |
+| Quando | Che cosa |
+| --- | --- |
+| **Entro il 31 dicembre** | Compilare il **form**, scegliere l'idea e l'eventuale compagno |
+| **20 - 22 gennaio** | Mentre si studia React: scheletro con Vite, rotte, elenco dall'API. Vale come **esercizio per lo scritto** |
+| **2 - 3 febbraio** | Card, elenco, dettaglio, filtri. **Primo deployment** |
+| **4 - 5 febbraio** | Caricamento ed errori, stile. La funzione distintiva **solo se** il resto è finito |
+| **6 febbraio** | Documentazione, pulizia del repository |
+| **7 febbraio** | Prova da telefono e da un altro computer, **consegna** |
+| **8 - 12 febbraio** | Solo Architettura del Software. Qui restano margini per imprevisti |
 
-Il primo deployment va fatto **subito**, con l'app vuota: gli errori di `base` e di maiuscole si risolvono meglio quando il codice è poco.
+Il primo deployment va fatto **presto**: gli errori di `base` e di maiuscole si risolvono meglio quando il codice è poco.
 
-### Conviene Farlo?
-
-A gennaio **no**: il [calendario](../esami/#calendario-fino-al-1-febbraio) è già pieno. Lo scritto vale 30 punti, il progetto al massimo 4 o 5.
-
-Decidi **dopo lo scritto del 28 gennaio**, in base a due cose: il voto ottenuto e la data di consegna, che non è ancora nota. Se a febbraio hai già un altro progetto, ha senso solo se i punti cambiano davvero il risultato, o se la consegna è lontana. L'unica cosa da fare subito è **chiedere data e requisiti** al docente.
+:::tip[Se il tempo non basta]
+Rinuncia nell'ordine a: extra avanzato, preferiti o altre funzioni distintive, animazioni. **Non** rinunciare a filtri, aspetto e documentazione, che sono valutati esplicitamente.
+:::
 
 ## Prepararsi alla Discussione
 
@@ -141,9 +235,13 @@ Per ogni parte generata: leggila, **riscrivila con parole tue** in un commento o
 
 ## Prima di Consegnare
 
+- [ ] Elenco, card e dettaglio funzionano, con dati dal servizio esterno
+- [ ] I filtri si combinano, e un elenco vuoto mostra un messaggio
+- [ ] Il sito pubblicato funziona, anche ricaricando una pagina interna e da telefono
 - [ ] Il repository si scarica e parte con `npm install` e `npm run dev`
-- [ ] Il sito pubblicato funziona, anche ricaricando una pagina interna
+- [ ] README con descrizione, indirizzo dell'app, avvio, autori
+- [ ] Documentazione tecnica: cartelle, componenti, flusso dei dati, scelte motivate
 - [ ] Nessuna chiave segreta nel repository, nemmeno nei commit vecchi
 - [ ] Nessun errore nella console del browser
-- [ ] README con descrizione, tecnologie, avvio, autori
+- [ ] Fonte dei dati citata
 - [ ] Se siete in due, ognuno sa spiegare **tutto** il codice
