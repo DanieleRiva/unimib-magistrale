@@ -1,0 +1,134 @@
+---
+title: Lezioni dai Progetti Passati
+description: Che cosa ha segnalato e apprezzato la docente nei progetti pubblicati, e la struttura comune ai lavori migliori.
+sidebar:
+  order: 3
+---
+
+import Apri from '../../../../components/Apri.astro';
+
+Tra i materiali ci sono diversi progetti degli anni passati, alcuni con le **annotazioni della docente**. Qui c'è la sintesi, senza riferimenti agli autori.
+
+| Anno | Dominio | Traccia | Progetti |
+| --- | --- | --- | --- |
+| 2022/23 | Osservazione domestica degli anziani | <Apri traccia="2022-23" /> | <Apri progetto="22-A" /> <Apri progetto="22-B" /> <Apri progetto="22-C" /> |
+| 2023/24 | Centraline di distribuzione elettrica | <Apri traccia="2023-24" /> | <Apri progetto="23-A" /> <Apri progetto="23-B" /> <Apri progetto="23-C" /> |
+| 2024/25 | Monitoraggio sanitario e teleriabilitazione | <Apri traccia="2024-25" /> | <Apri progetto="24-A" /> <Apri progetto="24-B" /> <Apri progetto="24-C" /> |
+| 2025/26 | Rilevamento delle cadute con lo smartphone | <Apri traccia="2025-26" /> | <Apri progetto="25-A" /> <Apri progetto="25-B" /> |
+| **2026/27** | **Parcheggi urbani** | <Apri traccia="2026-27" /> | Il tuo |
+
+Sono tutti sistemi con **sensori, frequenze, anomalie e operatori**. I progetti vecchi sono quindi un riferimento molto vicino.
+
+### Come Aprirli
+
+- Le **tracce** si aprono subito, sono nel sito.
+- I **progetti** sono su Moodle: il pulsante apre la **cartella dell'anno**, dopo il login, e la tabella qui sotto dice quale file cercare. Contengono nomi e matricole di altri studenti, quindi qui sono indicati solo con una sigla.
+- Conviene **accedere prima a Moodle**: senza login il link porta alla pagina di iscrizione al corso.
+- Il numero dopo la sigla è la **pagina del PDF**, che a volte non coincide con quella stampata sulla slide.
+
+| Sigla | File su Moodle, in *Esempi di progetti* | Annotato dalla docente |
+| --- | --- | --- |
+| **22-A** | 22-23, `ArchiSM_…`, 59 pagine | Sì |
+| 22-B | 22-23, `Documentazione_…`, 32 pagine | No |
+| 22-C | 22-23, `Presentazione_…`, 61 pagine | No |
+| **23-A** | 23-24, `07_…Gruppo_FTS`, 40 pagine | Sì, una nota |
+| 23-B | 23-24, `10_…InforMAT_report…`, 40 pagine, in inglese | No |
+| **23-C** | 23-24, `17_…Gruppo-SEA`, 46 pagine | Sì |
+| **24-A** | 24-25, `01_Software Architecture Project`, 62 pagine, in inglese | Sì, con il "Bravi!" |
+| 24-B | 24-25, `PresentazioneProgetto…`, 47 pagine | No |
+| **24-C** | 24-25, `Progetto-…`, 54 pagine, in inglese | Sì |
+| **25-A** | 25-26, `Annotated_Relazione…`, 52 pagine | Sì |
+| 25-B | 25-26, `documentazione_progetto…`, 43 pagine | No |
+
+:::tip[Se ne apri uno solo]
+Il **24-A**: è quello con l'unico complimento esplicito e copre tutte le viste.
+:::
+
+## Che Cosa È Piaciuto
+
+Un "**Bravi!**" è arrivato su una slide precisa: quella in cui la **molteplicità dei componenti era ricavata dai numeri**. Per ogni componente c'era una formula (per esempio, numero di pazienti diviso quanti ne gestisce un'istanza), il risultato e un commento. <Apri progetto="24-A" pag="38" />
+
+Quel progetto aveva anche:
+
+- assunzioni con **numeri e fonti**, e una bibliografia: <Apri progetto="24-A" pag="8-11" /> <Apri progetto="24-A" pag="61" />;
+- una tabella di requisiti significativi, vincoli e compromessi: <Apri progetto="24-A" pag="13-16" />;
+- **un diagramma delle attività per ogni caso d'uso**, con note su frequenza, delay e complessità: <Apri progetto="24-A" pag="21-35" />;
+- **due soluzioni logiche** valutate con la stessa tabella e poi confrontate: <Apri progetto="24-A" pag="37-44" />;
+- pro, contro e sviluppi futuri: <Apri progetto="24-A" pag="58-60" />.
+
+## Che Cosa È Stato Segnalato
+
+### Dati e Diagrammi
+
+| Osservazione | Come evitarla | Dove |
+| --- | --- | --- |
+| La **posizione** manca dal modello dei dati | Se serve a una funzionalità, deve comparire | <Apri progetto="23-A" pag="10" /> |
+| Dati usati nelle attività che **non esistono nel modello** | Ogni object node deve corrispondere a una classe | <Apri progetto="23-C" pag="8" /> |
+| Specializzazioni nel modello **mai usate** nei diagrammi | Se non servono, si tolgono | <Apri progetto="25-A" pag="13" /> |
+| Un'intera attività **senza dati scambiati** | Mettere gli object node, è il punto 1 della consegna | <Apri progetto="25-A" pag="13" /> |
+| **Molteplicità** sbagliate | Rileggere ogni associazione ad alta voce | <Apri progetto="23-C" pag="6" /> |
+| Parametri diversi raccolti in **una sola classe** | Una classe per ogni grandezza | <Apri progetto="24-C" pag="11" /> |
+| Che cos'è di preciso lo **"storico dati"**? | Nomi specifici, mai generici | <Apri progetto="23-C" pag="6" /> |
+| Linee **tratteggiate** senza spiegazione | Una legenda su ogni diagramma | <Apri progetto="23-C" pag="5" /> |
+| `«include»` messo dove non è sempre vero | Il comportamento incluso è **sempre** necessario | <Apri progetto="24-A" pag="19" /> |
+| Fork poco chiaro | Usarlo solo per flussi davvero indipendenti | <Apri progetto="24-C" pag="15" /> |
+
+### Flussi e Frequenze
+
+| Osservazione | Come evitarla | Dove |
+| --- | --- | --- |
+| Frequenza di **un singolo** paziente, non del sistema | Moltiplicare per il numero di istanze | <Apri progetto="24-C" pag="13" /> |
+| Le frequenze **ignorano le molteplicità** | Controllare che anche il footprint usi quelle di sistema | <Apri progetto="25-A" pag="24" /> |
+| Sensori in **push** in una vista e interrogati in un'altra | Decidere una volta, e controllare tutte le viste | <Apri progetto="22-A" pag="5" /> <Apri progetto="22-A" pag="8" /> |
+| Un **buffer** tra due attività eseguite in sequenza | Il buffer serve se i ritmi sono diversi | <Apri progetto="22-A" pag="13" /> |
+| Anomalia sul valore letto: **sulla base di cosa**? | Scrivere soglia e regola | <Apri progetto="22-A" pag="6" /> |
+| Un'attività senza il **datastore** su cui lavora | Indicarlo sempre | <Apri progetto="24-A" pag="23" /> |
+
+### Assunzioni e Confronti
+
+| Osservazione | Come evitarla | Dove |
+| --- | --- | --- |
+| Assunzione troppo **ottimistica** ("magari") | Valori realistici, con una fonte | <Apri progetto="24-C" pag="8" /> |
+| Valore solo descritto, senza una **stima** | Dare sempre un numero, anche approssimato | <Apri progetto="25-A" pag="24" /> |
+| Intra flows a **zero** quando qualche dato passa | Zero vuol dire "nessuna interazione". Se è trascurabile, scriverlo | <Apri progetto="25-A" pag="25" /> |
+| Manca un **servizio esterno** tra gli attori | Rileggere la consegna cercando ogni sistema citato | <Apri progetto="25-A" pag="8" /> |
+| È previsto **più di un** centro di controllo? | Dirlo nelle assunzioni | <Apri progetto="25-A" pag="24" /> |
+
+## La Struttura Comune
+
+Gli esempi hanno tra le 30 e le 60 slide, con quest'ordine:
+
+1. Dominio, assunzioni, limiti del sistema
+2. Casi d'uso
+3. Modello dei dati
+4. Un diagramma delle attività **per ogni caso d'uso**, con frequenza e delay
+5. Tabella dei valori ammissibili per ogni dimensione
+6. Due partizionamenti, ognuno con molteplicità e footprint
+7. Confronto e scelta motivata
+8. Diagramma delle classi dei componenti concreti
+9. Diagrammi di sequenza degli scenari principali
+10. Deployment
+11. Attributi di qualità, con tattiche e pattern
+12. Conclusioni e, se servono, le fonti
+
+### Un Esempio per Ogni Parte
+
+Quando arrivi a una parte del progetto, questi sono i punti da aprire. La scelta è mia.
+
+| Parte | Esempi |
+| --- | --- |
+| Assunzioni con numeri | <Apri progetto="24-A" pag="8-11" /> <Apri progetto="23-C" pag="3" /> |
+| Casi d'uso | <Apri progetto="22-A" pag="8" /> <Apri progetto="25-B" pag="8" /> |
+| Modello dei dati | <Apri progetto="22-A" pag="9" /> <Apri progetto="24-A" pag="20" /> |
+| Diagrammi delle attività | <Apri progetto="24-A" pag="21-35" /> <Apri progetto="25-B" pag="11-18" /> |
+| Valori ammissibili delle dimensioni | <Apri progetto="22-A" pag="21" /> <Apri progetto="25-B" pag="20" /> |
+| Partizionamenti e footprint | <Apri progetto="22-A" pag="22-41" /> <Apri progetto="24-A" pag="37-43" /> |
+| Confronto e scelta | <Apri progetto="22-A" pag="42" /> <Apri progetto="24-A" pag="44" /> |
+| Diagramma delle classi | <Apri progetto="22-A" pag="44" /> <Apri progetto="24-A" pag="46" /> |
+| Diagrammi di sequenza | <Apri progetto="22-A" pag="46-50" /> <Apri progetto="24-C" pag="39-48" /> |
+| Deployment | <Apri progetto="22-A" pag="52-53" /> <Apri progetto="24-A" pag="55-56" /> |
+| Attributi di qualità | <Apri progetto="22-A" pag="55-58" /> <Apri progetto="23-C" pag="41-45" /> |
+
+:::caution[Sono un riferimento, non una base da copiare]
+Il dominio è diverso, e gli esempi contengono gli errori elencati sopra. Conviene usarli per capire **quanto dettaglio** serve.
+:::

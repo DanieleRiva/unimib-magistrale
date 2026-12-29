@@ -1,0 +1,132 @@
+---
+title: Approfondimento
+description: La seconda consegna dell'esame, slide da circa 15 minuti su un articolo o un capitolo. I 19 PDF proposti a confronto, quello consigliato e la scaletta delle slide.
+sidebar:
+  order: 4
+---
+
+import Apri from '../../../../components/Apri.astro';
+
+È la **seconda consegna obbligatoria**, facile da dimenticare perché non si espone. Si sceglie **uno** dei testi proposti, oppure se ne propone un altro, **da concordare con la docente**. Si preparano slide per circa **15 minuti** che ne illustrino i contenuti principali.
+
+| | |
+| --- | --- |
+| **Quanti** | Uno per gruppo |
+| **Scadenza** | La stessa del progetto: **11 febbraio 2027, 23:59** |
+| **Esposizione** | No: si valuta il materiale |
+| **Esito** | Adeguato, oppure da rivedere |
+
+:::tip[In breve: capitolo 4, Availability]
+Su Moodle ci sono 19 PDF e **ne serve uno solo**. Il consiglio è il capitolo del libro sulla **disponibilità**: parla di heartbeat, timeout e guasti, cioè di quello che la [consegna SGPU](../02-guida-a-sgpu/) chiede di gestire. Lo stesso studio serve due volte, per le slide e per il punto 5 del progetto.
+:::
+
+## Che Cosa C'è nella Cartella
+
+I PDF sono su Moodle, sezione *Approfondimenti*: <Apri />
+
+- **11 capitoli** del libro di testo, *Software Architecture in Practice*, dal 4 al 14: uno per attributo di qualità, più uno su come trattarne altri;
+- **8 file di articoli**, ma due sono **lo stesso articolo** in due versioni.
+
+I capitoli sono una scelta valida come gli articoli: le slide introduttive parlano di *Chapters/Articles related to assignments*.
+
+Le slide citano anche altri temi possibili: *clean architecture*, *architetture zonali* e architetture di dominio come IoMT ed emergenze. Nella cartella **non c'è un testo dedicato** a questi: sceglierli significa trovare un articolo e concordarlo.
+
+### I Capitoli
+
+Hanno quasi tutti la stessa forma: definizione, scenario generale, tattiche, questionario, pattern. L'inglese è semplice e le slide si dividono da sole.
+
+| Capitolo | Pagine | Utile per SGPU? |
+| --- | --- | --- |
+| **4. Availability** | 28, da leggere 18 | **Moltissimo**: sensori silenziosi, pagamento che non risponde |
+| **7. Integrability** | 20 | **Molto**: quattro sistemi esterni, SO, SGR, SG e SP |
+| 9. Performance | 22 | Molto: 1.000 messaggi al secondo. Però a lezione se ne è già parlato parecchio |
+| 8. Modifiability | 18 | Abbastanza: cambiare fornitore di pagamenti |
+| 11. Security | 17 | Abbastanza: posizioni e pagamenti |
+| **6. Energy Efficiency** | 13 | Poco, ma è **tra i più corti** |
+| 5. Deployability | 21 | Poco |
+| 10. Safety | 22 | Poco, a parte le ricariche con potenza anomala |
+| 12. Testability | 17 | Poco |
+| 13. Usability | 12 | Poco |
+| 14. Altri attributi | 11 | Poco, è un capitolo di metodo |
+
+### Gli Articoli
+
+| Articolo | Pagine | Giudizio |
+| --- | --- | --- |
+| *Towards Human-Bot Collaborative Software Architecting with ChatGPT* (2023) | 7 | Il più corto e curioso: un architetto alle prime armi progetta con ChatGPT. Buona alternativa |
+| *A Synthesis of Green Architectural Tactics for ML-Enabled Systems* (2024) | 12 | Chiaro: 30 tattiche in 6 categorie. Riguarda però sistemi con machine learning |
+| *Microservices: Yesterday, Today, and Tomorrow* (2017) | 22 | Leggibile e per principianti, ma **senza figure**: slide tutte da inventare |
+| *From Cloud to Edge: Seamless Software Migration…* (2020) | 18 | Edge e IoT, vicino al progetto. Ha una parte di ottimizzazione matematica |
+| *Artificial Intelligence for Software Architecture* (2025) | 11 | Rassegna di altri lavori, poco concreta |
+| *QoS-Aware… Microservice Deployment in Cloud-Edge Continuum* (2021) | 10 | Difficile: reinforcement learning e misure sperimentali |
+| *Sustainable Software Engineering: Reflections…* (2023), **in due versioni** | 12 o 34 | Rassegna densa di oltre 100 studi. Da evitare |
+
+La colonna dei giudizi è mia.
+
+## Perché Proprio Availability
+
+1. **Copre la consegna.** Posto non disponibile dopo 30 s senza dati, stazione dopo 15 s, pagamento entro 5 s: sono tutti problemi di disponibilità.
+2. **Va oltre la lezione.** Le slide del corso le dedicano una pagina di tattiche, il capitolo ne spiega **più di venti**, con i pattern e i loro costi.
+3. **Dà un esempio vostro.** Applicare le tattiche a SGPU è la parte che trasforma un riassunto in un approfondimento.
+
+Il limite: è un argomento conosciuto, quindi un riassunto generico si nota. La differenza la fa l'esempio.
+
+**Alternativa**: *Integrability*, se si preferisce un tema che a lezione è stato appena nominato. **Se il tempo manca**: *Energy Efficiency*, 13 pagine, poco legato al progetto.
+
+## Che Cosa Leggere
+
+| Pagine del PDF | Contenuto | Leggere? |
+| --- | --- | --- |
+| 1 - 3 | Guasti, fallimenti, formula, SLA | Sì |
+| 3 - 5 | Scenario generale | Sì |
+| 5 - 14 | Tattiche | **Sì, è il cuore** |
+| 15 - 22 | Questionario | No, solo uno sguardo: serve per la slide 12 |
+| 23 - 26 | Pattern con vantaggi e svantaggi | **Sì** |
+| 26 - 28 | Bibliografia e domande | No |
+
+### I Concetti da Avere Chiari
+
+- **Fault → error → failure**: il guasto è la causa, l'errore è lo stato intermedio, il fallimento è ciò che **si vede da fuori**. Un sensore rotto è un guasto. Mostrare libero un posto occupato è un fallimento.
+- **Disponibilità** = MTBF / (MTBF + MTTR). Si migliora in due modi: rompersi meno spesso, oppure **ripararsi più in fretta**. Esempio: 1.000 h tra due guasti e 1 h per riparare danno 1.000 / 1.001 ≈ **99,9%**.
+- **Tre famiglie di tattiche**: rilevare i guasti, recuperare, prevenire.
+- **Ping/echo e heartbeat** cambiano per **chi inizia**: nel primo è il monitor a chiedere, nel secondo è il componente a farsi vivo.
+- **Ricambio caldo, tiepido, freddo**: più il ricambio è aggiornato, più il passaggio è veloce e più costa.
+- **Circuit breaker**: dopo troppi fallimenti smette di chiamare il servizio, così chi chiama non si blocca a sua volta.
+
+## La Scaletta delle Slide
+
+Circa **una slide al minuto**. L'esempio SGPU è mio e va adattato alle scelte del gruppo.
+
+| Slide | Contenuto | Esempio SGPU |
+| --- | --- | --- |
+| 1 | Titolo, riferimento completo, **matricola, cognome e nome** | |
+| 2 | Perché la disponibilità conta | Un parcheggio che mostra posti sbagliati |
+| 3 | Fault, error, failure | Sensore rotto → stato vecchio → utente mandato a un posto occupato |
+| 4 | Come si misura: MTBF, MTTR, i "nove", SLA | Quanti minuti all'anno può stare fermo SGPU |
+| 5 | Scenario di disponibilità in sei parti | SP non risponde entro 5 s |
+| 6 | Le tre famiglie di tattiche, con uno schema **ridisegnato** | |
+| 7 | **Rilevare**: heartbeat, ping/echo, timeout, monitor | Dati ogni 5 s, allarme dopo 30: **6 messaggi persi**, non uno |
+| 8 | **Recuperare**: retry, ricambio, degradazione controllata | SG non risponde: parcheggi ordinati per distanza in linea d'aria |
+| 9 | **Prevenire**: transazioni, modelli predittivi | Due utenti, stesso posto |
+| 10 | Pattern: ricambio caldo, tiepido, freddo | Quale serve al componente che riceve i dati dei sensori |
+| 11 | Pattern: circuit breaker | Davanti a SP |
+| 12 | **Il questionario compilato per SGPU**: 5 o 6 righe | Tattica, usata o no, dove, perché |
+| 13 | Limiti e costi: che cosa si paga | Soglia corta: falsi allarmi. Soglia lunga: guasti scoperti tardi |
+| 14 | Tre cose da ricordare | |
+
+Le slide **non saranno raccontate a voce**, quindi devono capirsi da sole: frasi complete, brevi, e figure spiegate.
+
+:::caution[Figure e testo del libro]
+Meglio **ridisegnare** gli schemi con parole proprie che incollare le immagini: si dimostra di aver capito e si evita un collage. Quello che si prende dal libro va citato: Bass, Clements, Kazman, *Software Architecture in Practice*, 4ª edizione, capitolo 4.
+:::
+
+## Come Dividersi il Lavoro
+
+| Passo | Tempo | Chi |
+| --- | --- | --- |
+| Leggere le 18 pagine | 2 h | Entrambi |
+| Slide 2 - 6 e 7 - 9 | 3 h | Una parte a testa |
+| Slide 10 - 13, con l'esempio | 2 h | **Insieme**: sono le stesse scelte del progetto |
+| Rilettura incrociata | 30 min | Ognuno legge la parte dell'altro |
+
+I tempi sono una stima mia. Le slide 5, 7, 11 e 12 conviene farle **dopo** aver deciso le assunzioni del progetto, così i due materiali dicono la stessa cosa.

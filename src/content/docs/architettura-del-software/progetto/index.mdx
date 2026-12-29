@@ -1,0 +1,91 @@
+---
+title: Consegna e Piano
+description: Consegna 2026/27 (gestione di parcheggi urbani), che cosa si produce, date, regole della discussione e piano di lavoro.
+sidebar:
+  order: 1
+---
+
+import Apri from '../../../../components/Apri.astro';
+
+## In Breve
+
+| | |
+| --- | --- |
+| **Che cosa si consegna** | 1. **Progetto** di architettura, in PowerPoint o documento. 2. **Approfondimento**: slide da circa 15 minuti su un articolo |
+| **Appello di febbraio** | Consegna entro **giovedì 11 febbraio 2027, 23:59**. Esame **venerdì 19 febbraio, ore 9:00** |
+| **Appello di gennaio** | Consegna entro il 7 gennaio, 23:59. Esame il 15 gennaio, ore 9:00 |
+| **Dove** | Su Moodle (<Apri />). Consegna **un solo componente** del gruppo |
+| **Su entrambi i file** | Matricola, cognome e nome di tutti |
+| **Presentazione** | **Nessuna esposizione formale**: la docente discute il progetto con il gruppo |
+
+Progetto e approfondimento sono **unici per il gruppo**: non servono materiali diversi per ciascuno.
+
+### Come Funziona l'Esame
+
+- **Progetto**: la docente chiede di motivare le scelte, chiarire gli aspetti dubbi o scorretti e ragionare sulle alternative. Serve quindi saper difendere **ogni** diagramma.
+- **Approfondimento**: non si espone. Viene valutato il materiale, che può essere adeguato o da rivedere.
+
+## La Consegna: SGPU
+
+<Apri traccia="2026-27" />
+
+Un **Sistema di Gestione di Parcheggi Urbani** gestisce una rete di parcheggi. Alcuni posti hanno una stazione di ricarica per veicoli elettrici.
+
+| Sistema esterno | Che cosa fa |
+| --- | --- |
+| **SO**, sensore di occupazione | Uno per posto auto: libero o occupato |
+| **SGR**, gestione delle ricariche | Stato delle stazioni (disponibile, in uso, guasta) e potenza istantanea |
+| **SG**, servizio geografico | Distanza tra due posizioni |
+| **SP**, sistema di pagamento | Transazioni per soste e ricariche |
+
+### Le Otto Funzionalità
+
+| # | Funzionalità | Numeri della consegna |
+| --- | --- | --- |
+| 1 | Acquisire lo stato dei posti e aggiornare la disponibilità | Ogni **5 s**. Senza dati per **30 s**: posto non disponibile, segnalazione agli operatori |
+| 2 | Cercare parcheggi entro una distanza, con SG | Restituisce distanza, posti e stazioni disponibili |
+| 3 | Prenotare un posto, registrare inizio e fine della sosta | Validità **10 min**, poi annullamento |
+| 4 | Monitorare le ricariche | Stato ogni **5 s**, potenza ogni **1 s**, visualizzazione ogni **10 s**, media ogni **minuto** con soglia di anomalia |
+| 5 | Stazioni che non inviano dati | Dopo **15 s**: non disponibile, segnalazione |
+| 6 | Gestire segnalazioni e interventi dei tecnici | Dispositivo di nuovo disponibile **solo dopo dati validi** |
+| 7 | Calcolare l'importo e chiedere il pagamento a SP | Senza risposta entro **5 s**: avviso all'utente |
+| 8 | Statistiche giornaliere per parcheggio | A fine giornata: occupazione media, numero e durata media di soste e ricariche |
+
+### Che Cosa Si Chiede
+
+1. **Architettura del problema**: informazioni e flussi informativi → [pratica 2](../pratica/02-architettura-del-problema/).
+2. **Architettura logica**: componenti di elaborazione → [pratica 3](../pratica/03-architettura-logica/).
+3. **Architettura concreta**: modalità di interazione tra componenti → [pratica 4](../pratica/04-architettura-concreta/).
+4. *(Facoltativa)* **Architettura di deployment** → [pratica 5](../pratica/05-architettura-di-deployment/).
+5. **Tattiche e pattern** per gli attributi di qualità rilevanti → [teoria 3](../teoria/03-attributi-di-qualita-e-tattiche/).
+
+La struttura è la stessa di tutti gli anni passati: cambia solo il dominio. Le tracce vecchie e i progetti già corretti sono in [Lezioni dai progetti passati](./03-lezioni-dai-progetti-passati/).
+
+## Le Pagine di Questa Sezione
+
+| Pagina | A che cosa serve |
+| --- | --- |
+| [Guida a SGPU](./02-guida-a-sgpu/) | Il metodo applicato alla consegna: assunzioni, punti ambigui, frequenze, partizionamenti, scenari |
+| [Lezioni dai progetti passati](./03-lezioni-dai-progetti-passati/) | Che cosa ha commentato la docente, nel bene e nel male |
+| [Approfondimento](./04-approfondimento/) | I 19 testi proposti a confronto, quello consigliato e la scaletta delle slide |
+| [Checklist e domande](./05-checklist-e-domande/) | Controlli finali e simulazione della discussione |
+
+## Piano di Lavoro
+
+Una **mia proposta**, compatibile con il [calendario degli altri esami](../../applicazioni-web-progettazione-e-sviluppo/esami/#calendario-fino-al-19-febbraio).
+
+| Quando | Che cosa | Risultato |
+| --- | --- | --- |
+| **Entro il 31 dicembre** | Registrare il gruppo su Moodle, [scegliere il testo](./04-approfondimento/) dell'approfondimento, leggere la consegna | Gruppo e testo scelti |
+| **Gennaio**, a piccole dosi | Assunzioni e punti ambigui, un'ora ogni tanto. L'approfondimento si può dividere col compagno | Elenco delle assunzioni, bozza delle slide |
+| **2 - 3 febbraio** | Architettura del problema | Casi d'uso, dati, attività, tabella delle frequenze |
+| **4 - 5 febbraio** | Architettura logica | Due partizionamenti con footprint e confronto |
+| **6 - 8 febbraio** | Architettura concreta e deployment | Classi, sequenze, nodi |
+| **9 febbraio** | Scenari di qualità, tattiche, pattern | Punto 5 |
+| **10 febbraio** | Rilettura incrociata, [checklist](./05-checklist-e-domande/), **consegna** | Tutto su Moodle |
+| **11 febbraio** | Scadenza, tenuta come margine | |
+| **12 - 18 febbraio** | Ognuno spiega all'altro la parte che **non** ha disegnato | Pronti per la discussione |
+
+:::tip[Parti dalle assunzioni]
+Le assunzioni non richiedono strumenti né diagrammi, e tutto il resto dipende da loro. Averle pronte prima di febbraio vale più di un diagramma fatto in fretta.
+:::

@@ -1,0 +1,61 @@
+---
+title: Architettura del Software
+description: Appunti e materiale del corso di Architettura del Software - Magistrale UNIMIB.
+---
+
+import Apri from '../../../components/Apri.astro';
+
+Appunti del corso di **Architettura del Software** della Laurea Magistrale in Informatica UNIMIB, a.a. 2026/2027. Docente: **Daniela Micucci**.
+
+:::tip[Da dove iniziare]
+L'esame è un **progetto**, non uno scritto. Parti dalla [consegna](./progetto/), poi segui la **Pratica** nell'ordine. Della teoria serve subito solo [Attributi di Qualità e Tattiche](./teoria/03-attributi-di-qualita-e-tattiche/).
+:::
+
+## L'Esame
+
+| | |
+| --- | --- |
+| **Prima consegna** | Un **progetto** di architettura sul tema assegnato |
+| **Seconda consegna** | Un **approfondimento**: slide da circa 15 minuti su un articolo |
+| **Modalità** | In gruppo. Nessuna esposizione formale, ma **discussione** delle scelte |
+| **Appello di gennaio** | Consegna entro il 7 gennaio 2027, 23:59. Esame il 15 gennaio, ore 9:00 |
+| **Appello di febbraio** | Consegna entro l'**11 febbraio 2027, 23:59**. Esame il **19 febbraio**, ore 9:00 |
+
+Regole complete e piano di lavoro sono in [Consegna e Piano](./progetto/).
+
+<Apri traccia="2026-27" /> <Apri />
+
+## Il Percorso Minimo per il Progetto
+
+| Punto della consegna | Che cosa leggere |
+| --- | --- |
+| 1. Architettura del problema | [Metodo](./pratica/01-metodo-e-quattro-viste/), [Architettura del Problema](./pratica/02-architettura-del-problema/) |
+| 2. Architettura logica | [Architettura Logica](./pratica/03-architettura-logica/) |
+| 3. Architettura concreta | [Architettura Concreta](./pratica/04-architettura-concreta/) |
+| 4. Deployment, facoltativo | [Architettura di Deployment](./pratica/05-architettura-di-deployment/) |
+| 5. Tattiche e pattern | [Attributi di Qualità e Tattiche](./teoria/03-attributi-di-qualita-e-tattiche/) |
+| Tutto insieme | [Guida a SGPU](./progetto/02-guida-a-sgpu/), [Lezioni dai Progetti Passati](./progetto/03-lezioni-dai-progetti-passati/) |
+
+## Quanto Serve la Teoria
+
+È una mia valutazione, basata sulla consegna. La discussione verte sul progetto, ma le domande sulle scelte possono toccare questi argomenti.
+
+| Priorità | Pagine | Perché |
+| --- | --- | --- |
+| **Alta** | [3. Qualità e tattiche](./teoria/03-attributi-di-qualita-e-tattiche/) | È il punto 5 della consegna |
+| **Media** | [6. Cloud e sistemi distribuiti](./teoria/06-cloud-e-sistemi-distribuiti/) | Timeout, idempotenza, repliche: servono per motivare le scelte |
+| | [4. Interfacce](./teoria/04-interfacce/) | Protocolli tra i componenti e verso i sistemi esterni |
+| | [9. Analisi e ASR](./teoria/09-analisi-e-asr/), [12. Documentazione](./teoria/12-documentazione/) | Requisiti significativi, motivazioni delle decisioni |
+| **Bassa** | [1. Introduzione](./teoria/01-introduzione-e-definizioni/), [2. Strutture e viste](./teoria/02-strutture-viste-e-viewpoint/), [5. Virtualizzazione](./teoria/05-virtualizzazione/), [7. Sistemi mobili](./teoria/07-sistemi-mobili/) | Vocabolario e contesto |
+| | [8. Processo](./teoria/08-processo-architetturale/), [10. ADD](./teoria/10-sintesi-con-add/), [11. ATAM](./teoria/11-valutazione-e-atam/), [13. Debito](./teoria/13-debito-architetturale/), [14. Progetto](./teoria/14-architettura-nel-progetto/), [15. Competenze](./teoria/15-competenze-architetturali/) | Il progetto non li richiede |
+
+## Il Corso
+
+| Parte | Teoria | Pratica |
+| --- | --- | --- |
+| **1. Fondamenti** | Definizioni, strutture, qualità, tattiche | Architettura del problema |
+| **2. Soluzioni** | Interfacce, virtualizzazione, cloud, mobile | Architettura logica |
+| **3. Processo** | Analisi, sintesi, valutazione, documentazione, debito | Architettura concreta e deployment |
+| **4. Persone** | Ruolo e competenze dell'architetto | |
+
+**Testo**: Len Bass, Paul Clements, Rick Kazman, *Software Architecture in Practice*, 4ª edizione. Capitoli 1-3, 15-18, 19-23, 24-25. La parte pratica è solo nelle slide.

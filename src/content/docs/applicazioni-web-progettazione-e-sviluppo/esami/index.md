@@ -54,7 +54,7 @@ Uno schema che funziona quasi sempre: **definizione**, **perché esiste** (il pr
 
 ## Calendario Fino al 19 Febbraio
 
-Gennaio ha tre scadenze: il secondo parziale di Cloud, questo esame e il [progetto di Cloud](../../cloud-computing/progetto/). Febbraio ne ha due, **entrambe il 12**. Il calendario è una **mia proposta**, da adattare.
+Gennaio ha tre scadenze: il secondo parziale di Cloud, questo esame e il [progetto di Cloud](../../cloud-computing/progetto/). Febbraio ne ha due: [Architettura del Software](../../architettura-del-software/progetto/) l'**11** alle 23:59 e il [progetto](../progetto/) di questo corso il **12**. Il calendario è una **mia proposta**, da adattare.
 
 | Periodo | Cloud Computing | Applicazioni Web |
 | --- | --- | --- |
@@ -67,16 +67,16 @@ Gennaio ha tre scadenze: il secondo parziale di Cloud, questo esame e il [proget
 | **29 - 31 gennaio** | Progetto a tempo pieno: prova completa, README, slide. **Consegna il 31** | |
 | **1° febbraio** | Scadenza, tenuta come margine | |
 
-Poi, a febbraio. Questa parte è **provvisoria**: dipende da quanto lavoro richiede Architettura del Software.
+Poi, a febbraio. Architettura è un esame, il progetto di Applicazioni Web dà punti extra: se il tempo manca, si taglia il secondo.
 
 | Periodo | Architettura del Software | Applicazioni Web |
 | --- | --- | --- |
-| **2 - 6 febbraio** | **Priorità** | [Progetto facoltativo](../progetto/#piano-di-lavoro), circa due ore al giorno |
-| **7 febbraio** | | **Consegna** anticipata |
-| **8 - 11 febbraio** | Tempo pieno. **Consegna l'11** | |
-| **12 febbraio** | Scadenza, tenuta come margine | Scadenza, tenuta come margine |
+| **2 - 6 febbraio** | **Priorità**: architettura del problema, logica, inizio della concreta | [Progetto facoltativo](../progetto/#piano-di-lavoro), circa due ore al giorno |
+| **7 febbraio** | Architettura concreta | **Consegna** anticipata |
+| **8 - 10 febbraio** | Tempo pieno: deployment, qualità, rilettura. **Consegna il 10** | |
+| **11 - 12 febbraio** | L'11 alle 23:59: scadenza, tenuta come margine | Il 12: scadenza, tenuta come margine |
 | **13 - 18 febbraio** | Preparazione dell'orale | Il 17 c'è il terzo appello, solo se serve |
-| **19 febbraio** | **Orale** | |
+| **19 febbraio** | **Orale**, ore 9:00 | |
 
 :::caution[Il punto critico: 14 - 28 gennaio]
 Dopo l'esame restano solo **tre giorni** per il progetto: bastano per rifinirlo, non per costruirlo. Entro il **24 gennaio** la demo deve già funzionare, anche in forma minima. Se non succede, si **taglia una funzione** del progetto, non lo studio.

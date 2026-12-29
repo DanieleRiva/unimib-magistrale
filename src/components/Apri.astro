@@ -1,0 +1,55 @@
+---
+// Pulsante che apre un materiale di Architettura del Software in una nuova scheda.
+//   <Apri traccia="2026-27" />        traccia della docente, dal sito
+//   <Apri progetto="24-A" pag="38" /> cartella Moodle di quell'anno
+//   <Apri />                          pagina del corso su Moodle
+import { CORSO_MOODLE, cartelle, progetti } from '../data/progettiArchitettura';
+
+interface Props {
+    traccia?: string;
+    progetto?: string;
+    pag?: string;
+}
+
+const { traccia, progetto, pag } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+let href = CORSO_MOODLE;
+let testo = 'Apri il corso su Moodle';
+let titolo = 'Si apre Moodle, serve il login';
+
+if (traccia) {
+    href = `${base}/tracce/architettura-del-software/${traccia}.pdf`;
+    testo = `Traccia ${traccia.replace('-', '/')} (PDF)`;
+    titolo = 'Si apre il PDF della traccia';
+} else if (progetto) {
+    const p = progetti[progetto];
+    if (!p) throw new Error(`Progetto sconosciuto: ${progetto}`);
+    href = cartelle[progetto.slice(0, 2)] ?? CORSO_MOODLE;
+    testo = pag ? `${progetto}, p. ${pag}` : progetto;
+    titolo = `Moodle, Esempi di progetti: ${p.file}`;
+}
+---
+
+<a class="apri not-content" href={href} title={titolo} target="_blank" rel="noopener">{testo}<span aria-hidden="true"> ↗</span></a>
+
+<style>
+    .apri {
+        display: inline-block;
+        padding: 0.1rem 0.55rem;
+        border: 1px solid var(--sl-color-hairline);
+        border-radius: 0.5rem;
+        background: var(--sl-color-bg-nav);
+        color: var(--sl-color-text);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.6;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .apri:hover,
+    .apri:focus-visible {
+        border-color: currentColor;
+    }
+</style>

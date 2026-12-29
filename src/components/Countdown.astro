@@ -1,0 +1,259 @@
+---
+// Countdown alla prossima scadenza del corso. Le date sono in src/data/scadenze.ts.
+import { scadenzePerPagina } from '../data/scadenze';
+
+const date = scadenzePerPagina(Astro.locals.starlightRoute.id);
+---
+
+{
+    date.length > 0 && (
+        <aside
+            class="countdown not-content"
+            aria-label="Conto alla rovescia"
+            data-date={JSON.stringify(date)}
+            data-pagefind-ignore
+            hidden
+        >
+            <button type="button" aria-expanded="true" aria-controls="countdown-dettagli">
+                <span aria-hidden="true">⏳</span>
+                <span class="titolo" />
+                <span class="breve" />
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+            <div id="countdown-dettagli" class="dettagli">
+                <div class="cifre" role="timer">
+                    {['gg', 'hh', 'mm', 'ss'].map((unita) => (
+                        <span>
+                            <b data-unita={unita}>--</b>
+                            <small>{unita}</small>
+                        </span>
+                    ))}
+                </div>
+                <p class="quando" />
+                <p class="poi" hidden />
+            </div>
+        </aside>
+    )
+}
+
+<script>
+    import type { Scadenza } from '../data/scadenze';
+
+    const CHIAVE = 'countdown-chiuso';
+    const box = document.querySelector<HTMLElement>('.countdown');
+
+    if (box) {
+        // Nella colonna del testo resterebbe sotto l'indice di destra, che è
+        // trasparente ma riceve i clic al suo posto.
+        document.body.append(box);
+        avvia(box);
+    }
+
+    function avvia(box: HTMLElement) {
+        const date: Scadenza[] = JSON.parse(box.dataset.date!);
+        const el = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
+        const bottone = el<HTMLButtonElement>('button');
+        let mostrata: Scadenza | undefined;
+
+        // Senza l'indice a destra (sotto 72rem) coprirebbe il testo: parte chiuso.
+        const chiuso = leggi() ?? !matchMedia('(min-width: 72rem)').matches;
+        imposta(chiuso);
+
+        bottone.addEventListener('click', () => {
+            const nuovo = bottone.getAttribute('aria-expanded') === 'true';
+            imposta(nuovo);
+            try { localStorage.setItem(CHIAVE, nuovo ? '1' : '0'); } catch {}
+        });
+
+        aggiorna();
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) aggiorna(); });
+
+        function aggiorna() {
+            clearTimeout(timer);
+            const ora = Date.now();
+            const future = date.filter((d) => Date.parse(d.quando) > ora);
+            box.hidden = future.length === 0;
+            if (box.hidden) return;
+
+            if (mostrata !== future[0]) {
+                mostrata = future[0];
+                el('.titolo').textContent = mostrata.titolo;
+                el('.quando').textContent = formatta(mostrata);
+                el('.poi').hidden = !future[1];
+                if (future[1]) el('.poi').textContent = `Poi: ${future[1].titolo.toLowerCase()}, ${formatta(future[1], true)}`;
+            }
+
+            const s = Math.floor((Date.parse(mostrata.quando) - ora) / 1000);
+            const parti = {
+                gg: Math.floor(s / 86400),
+                hh: Math.floor(s / 3600) % 24,
+                mm: Math.floor(s / 60) % 60,
+                ss: s % 60,
+            };
+            const due = (n: number) => String(n).padStart(2, '0');
+            for (const [unita, n] of Object.entries(parti)) {
+                el(`[data-unita="${unita}"]`).textContent = due(n);
+            }
+            el('.breve').textContent = parti.gg > 0
+                ? `${parti.gg}g ${parti.hh}h`
+                : `${due(parti.hh)}:${due(parti.mm)}:${due(parti.ss)}`;
+
+            // Una scheda nascosta non aggiorna nulla.
+            if (!document.hidden) timer = window.setTimeout(aggiorna, 1000 - (ora % 1000));
+        }
+
+        function imposta(chiuso: boolean) {
+            box.classList.toggle('chiuso', chiuso);
+            bottone.setAttribute('aria-expanded', String(!chiuso));
+            bottone.title = chiuso ? 'Mostra il countdown' : 'Riduci il countdown';
+        }
+    }
+
+    // "var": aggiorna() lo usa già alla prima chiamata.
+    var timer: number | undefined;
+
+    function leggi(): boolean | undefined {
+        try {
+            const v = localStorage.getItem(CHIAVE);
+            return v === null ? undefined : v === '1';
+        } catch {
+            return undefined;
+        }
+    }
+
+    function formatta(d: Scadenza, breve = false): string {
+        return new Date(d.quando).toLocaleString('it-IT', {
+            timeZone: 'Europe/Rome',
+            day: 'numeric',
+            month: breve ? 'short' : 'long',
+            ...(breve ? {} : { weekday: 'short' }),
+            ...(breve || d.soloData ? {} : { hour: '2-digit', minute: '2-digit' }),
+        });
+    }
+</script>
+
+<style>
+    .countdown {
+        position: fixed;
+        inset-inline-end: 1rem;
+        bottom: calc(1rem + env(safe-area-inset-bottom));
+        z-index: 1; /* sopra testo e indice, sotto il menu del telefono */
+        width: 13rem;
+        border: 1px solid var(--sl-color-hairline);
+        border-radius: 0.75rem;
+        background: var(--sl-color-bg-nav);
+        color: var(--sl-color-text);
+        box-shadow: 0 4px 16px rgb(0 0 0 / 0.14);
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        overflow: hidden;
+    }
+
+    .countdown[hidden] {
+        display: none;
+    }
+
+    button {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        font-weight: 600;
+        text-align: start;
+        cursor: pointer;
+    }
+
+    button:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -3px;
+        border-radius: 0.75rem;
+    }
+
+    svg {
+        margin-inline-start: auto;
+        flex: none;
+        opacity: 0.6;
+    }
+
+    .breve {
+        display: none;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .dettagli {
+        padding: 0 0.75rem 0.6rem;
+    }
+
+    .cifre {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        text-align: center;
+    }
+
+    .cifre b {
+        display: block;
+        font-size: 1.25rem;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.3;
+    }
+
+    .cifre small,
+    p {
+        font-size: 0.6875rem;
+        opacity: 0.75;
+    }
+
+    p {
+        margin: 0.35rem 0 0;
+        text-align: center;
+    }
+
+    p + p {
+        margin-top: 0;
+    }
+
+    .chiuso {
+        width: auto;
+        border-radius: 2rem;
+        opacity: 0.85;
+    }
+
+    .chiuso:hover,
+    .chiuso:focus-within {
+        opacity: 1;
+    }
+
+    .chiuso .dettagli {
+        display: none;
+    }
+
+    /* Il titolo resta disponibile per i lettori di schermo. */
+    .chiuso .titolo {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .chiuso .breve {
+        display: inline;
+    }
+
+    .chiuso svg {
+        transform: rotate(180deg);
+    }
+
+    @media print {
+        .countdown {
+            display: none;
+        }
+    }
+</style>

@@ -219,7 +219,33 @@ const sidebarCorsi = [
                 link: '/applicazioni-web-progettazione-e-sviluppo/progetto/'
             },
         ]
-    }
+    },
+
+    {
+        label: 'Architettura del Software',
+        collapsed: true,
+        items: [
+            { label: 'Introduzione al corso', link: '/architettura-del-software/' },
+
+            {
+                label: '🛠️ Pratica',
+                collapsed: true,
+                autogenerate: { directory: 'architettura-del-software/pratica' }
+            },
+
+            {
+                label: '🚀 Progetto d\'Esame',
+                collapsed: true,
+                autogenerate: { directory: 'architettura-del-software/progetto' }
+            },
+
+            {
+                label: '📖 Teoria',
+                collapsed: true,
+                autogenerate: { directory: 'architettura-del-software/teoria' }
+            },
+        ],
+    },
 ];
 
 export default defineConfig({
@@ -250,6 +276,11 @@ export default defineConfig({
             plugins: [
                 starlightThemeNova(),
             ],
+
+            // Countdown all'esame, in basso a destra. Le date sono in src/data/scadenze.ts
+            components: {
+                Footer: './src/components/Footer.astro',
+            },
 
             head: [
                 {

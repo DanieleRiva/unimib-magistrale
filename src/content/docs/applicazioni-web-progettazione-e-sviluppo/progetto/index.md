@@ -166,7 +166,12 @@ I dati sono con licenza ODbL: va **citata la fonte**.
 
 ### Next.js o Vite?
 
-L'annuncio ammette tecnologie non viste a lezione, quindi Next.js non è escluso. Partendo da zero conviene però **Vite con React Router**, quello usato nel corso. Per chi conosce già Next.js le differenze sono poche:
+L'annuncio ammette tecnologie non viste a lezione, quindi Next.js non è escluso. La scelta dipende da dove si parte:
+
+- **da zero**: conviene **Vite con React Router**, quello usato nel corso;
+- **da un proprio progetto in Next.js** già funzionante: conviene **tenere Next.js**. Riscriverlo costa giorni e non dà punti.
+
+Le differenze sono poche:
 
 | | Next.js | Vite + React Router |
 | --- | --- | --- |
@@ -178,8 +183,25 @@ L'annuncio ammette tecnologie non viste a lezione, quindi Next.js non è escluso
 
 Il punto da ripassare è la riga **Dati**: `useEffect`, dipendenze e cleanup sono centrali nel corso, mentre con Next.js spesso si evitano.
 
-:::note[Ispirarsi a un proprio progetto o a un sito]
-Riprendere idee e funzionalità va bene. Grafica, illustrazioni e testi devono essere propri: il plagio vale 0 punti.
+### Partire da un Proprio Ricettario
+
+Un ricettario personale ha di solito già elenco, card, dettaglio e filtri. Quello che gli manca è l'unico requisito che non si può saltare: il **servizio esterno**. Il lavoro da fare, in ordine:
+
+| Passo | Che cosa | Perché |
+| --- | --- | --- |
+| **1** | **Strutturare gli ingredienti**: nome, quantità, unità, al posto di un testo libero | Senza, non si possono sommare quantità né collegare prodotti |
+| **2** | **Collegare Open Food Facts**: l'utente associa un ingrediente a un prodotto, da cui arrivano foto, Nutri-Score, allergeni e calorie | È il requisito obbligatorio |
+| **3** | **Lista della spesa** dalle ricette scelte, con le quantità sommate | Funzione distintiva, e motiva i passi 1 e 2 |
+| **4** | **Filtri** su allergeni e Nutri-Score, ricerca per testo | Valutati esplicitamente |
+| **5** | **Documentazione tecnica** e pulizia del codice | Necessaria per i 5 punti |
+
+I passi 1, 2 e 5 bastano per consegnare. La chiamata a Open Food Facts va fatta dal **server**, con i risultati salvati: così l'app funziona anche quando il servizio non risponde.
+
+:::caution[Riusare codice proprio]
+- **Va dichiarato**: che cosa esisteva già e che cosa è nuovo. Conviene chiederlo al docente prima di iniziare, e lavorare in un repository nuovo.
+- **In due**, entrambi devono saper spiegare **tutto** il codice, anche quello vecchio.
+- Grafica, illustrazioni e testi devono essere propri: ispirarsi a un sito va bene, copiarlo no. Il plagio vale 0 punti.
+- Niente dati personali o di famiglia nella versione consegnata. Se serve l'accesso, si prepara un **account di prova** per il docente.
 :::
 
 ## Struttura Consigliata
@@ -199,7 +221,7 @@ Separare i **servizi** ha un vantaggio immediato: se l'API cambia, si modifica u
 
 ## Piano di Lavoro
 
-Un piano compatibile con gli [esami di gennaio](../esami/#calendario-fino-al-19-febbraio) e con un secondo progetto, quello di Architettura del Software, in consegna **lo stesso 12 febbraio**. Per questo la consegna qui è anticipata al **7**, e il tempo previsto è di circa **due ore al giorno**: Architettura è un esame, questo dà punti extra.
+Un piano compatibile con gli [esami di gennaio](../esami/#calendario-fino-al-19-febbraio) e con un secondo progetto, quello di [Architettura del Software](../../architettura-del-software/progetto/), in consegna **un giorno prima**, l'11 febbraio. Per questo la consegna qui è anticipata al **7**, e il tempo previsto è di circa **due ore al giorno**: Architettura è un esame, questo dà punti extra.
 
 | Quando | Che cosa |
 | --- | --- |
@@ -209,7 +231,8 @@ Un piano compatibile con gli [esami di gennaio](../esami/#calendario-fino-al-19-
 | **4 - 5 febbraio** | Caricamento ed errori, stile. La funzione distintiva **solo se** il resto è finito |
 | **6 febbraio** | Documentazione, pulizia del repository |
 | **7 febbraio** | Prova da telefono e da un altro computer, **consegna** |
-| **8 - 12 febbraio** | Solo Architettura del Software. Qui restano margini per imprevisti |
+| **8 - 11 febbraio** | Solo Architettura del Software |
+| **12 febbraio** | Scadenza, tenuta come margine |
 
 Il primo deployment va fatto **presto**: gli errori di `base` e di maiuscole si risolvono meglio quando il codice è poco.
 

@@ -1,0 +1,105 @@
+---
+title: Checklist e Domande
+description: Controlli prima della consegna e domande probabili alla discussione del progetto di Architettura del Software.
+sidebar:
+  order: 5
+---
+
+import Apri from '../../../../components/Apri.astro';
+
+Da tenere aperta durante il controllo: <Apri traccia="2026-27" />
+
+## Prima di Consegnare
+
+### Problema
+
+- [ ] Ogni assunzione è scritta, con un numero e, se possibile, una fonte
+- [ ] Tutti i sistemi citati nella consegna compaiono tra gli attori: SO, SGR, SG, SP
+- [ ] Il tempo non è un attore
+- [ ] Le otto funzionalità sono coperte da almeno un caso d'uso
+- [ ] Un diagramma delle attività per ogni caso d'uso, **con i dati**
+- [ ] Ogni dato dei diagrammi esiste nel modello, e viceversa
+- [ ] Unità di misura presenti, posizione presente
+- [ ] Frequenze **di sistema**, con il conto visibile
+- [ ] Nessuna tecnologia
+
+### Logica
+
+- [ ] Ogni attività sta in un componente, e in uno solo
+- [ ] Molteplicità **ricavata** dai numeri
+- [ ] Almeno due partizionamenti, valutati con gli stessi criteri
+- [ ] Ogni valore del footprint ha un perché di una riga
+- [ ] Scelta finale motivata
+
+### Concreta e Deployment
+
+- [ ] Nel diagramma delle classi ci sono **solo** i componenti logici
+- [ ] Ogni operazione ha `«sync»` o `«async»`, `«push»` o `«pull»`
+- [ ] Ogni componente è attivo o passivo, stateless o stateful
+- [ ] Sequenze per i casi principali, **incluso almeno un errore**
+- [ ] Nessuna interazione interna ai componenti
+- [ ] Ogni collegamento tra nodi ha protocollo applicativo e mezzo fisico
+- [ ] Single point of failure individuati
+
+### Qualità
+
+- [ ] Ogni attributo ha uno scenario con una **misura**
+- [ ] Ogni tattica è collegata a uno scenario e a un punto dei diagrammi
+- [ ] Per ogni scelta è scritto anche che cosa **peggiora**
+
+### Consegna
+
+- [ ] Legenda su ogni diagramma, testo leggibile
+- [ ] Gli stessi nomi in tutte le viste
+- [ ] Matricola, cognome e nome di tutti, su **entrambi** i file
+- [ ] Consegna di un solo componente, entro l'**11 febbraio alle 23:59**
+
+## Domande Probabili alla Discussione
+
+Sono domande mie, costruite sulla consegna e sulle [annotazioni passate](../03-lezioni-dai-progetti-passati/#che-cosa-è-stato-segnalato).
+
+<details>
+<summary>Perché avete scelto questo partizionamento e non l'altro?</summary>
+
+La risposta deve citare **numeri e requisiti**, non preferenze: quali dimensioni migliorano, quale punta resta, perché quella punta è accettabile o come si cura.
+</details>
+
+<details>
+<summary>Che cosa succede se due utenti prenotano lo stesso posto nello stesso istante?</summary>
+
+Solo una prenotazione deve riuscire. Serve un'operazione **atomica** ("prenota se è ancora libero") sul dato condiviso. L'altro utente riceve subito un esito negativo: per questo il flusso è sincrono.
+</details>
+
+<details>
+<summary>Il SO invia i dati o lo interrogate voi? Che cosa cambierebbe?</summary>
+
+In **push** il messaggio fa anche da heartbeat, e il sistema deve solo controllare il tempo dall'ultimo dato. In **pull** il ritmo lo decide SGPU, ma servono 1.000 richieste al secondo in uscita, e i sensori devono essere raggiungibili.
+</details>
+
+<details>
+<summary>Perché 30 secondi e non 5, prima di dichiarare un guasto?</summary>
+
+A 5 s un solo messaggio perso o in ritardo sarebbe un guasto. 30 s corrispondono a **sei** messaggi persi di fila. È il compromesso tra falsi allarmi e tempo di rilevamento. Per le stazioni il limite è 15 s, cioè tre messaggi.
+</details>
+
+<details>
+<summary>SP non risponde entro 5 secondi. Il pagamento è avvenuto?</summary>
+
+**Non si sa.** Un timeout non distingue un guasto da una risposta lenta. La richiesta va conservata con una chiave di idempotenza, così si può ripetere senza addebitare due volte, e l'esito va riconciliato.
+</details>
+
+<details>
+<summary>Se il numero di parcheggi si moltiplica per dieci, che cosa si rompe per primo?</summary>
+
+Dipende dalla soluzione, e va saputo per la propria. In una centralizzata cresce l'acquisizione: da 1.000 a 10.000 messaggi/s. Con un componente per parcheggio il carico di ogni istanza resta lo stesso, e il collo di bottiglia si sposta sui dati condivisi e su SG.
+</details>
+
+<details>
+<summary>Da dove viene questo numero?</summary>
+
+La domanda si può fare per **qualsiasi** numero del progetto. La risposta è un'assunzione scritta, un conto o una fonte.
+</details>
+
+:::tip[Come esercitarsi]
+In due: uno indica un diagramma a caso, l'altro lo spiega in un minuto e propone **un'alternativa scartata**. Poi si scambiano i ruoli, partendo dalle parti fatte dall'altro.
+:::

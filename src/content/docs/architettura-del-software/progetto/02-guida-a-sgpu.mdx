@@ -1,0 +1,199 @@
+---
+title: Guida a SGPU
+description: Il metodo del corso applicato alla consegna dei parcheggi, con punti ambigui, assunzioni, frequenze di sistema, partizionamenti e scenari di qualità.
+sidebar:
+  order: 2
+---
+
+import Apri from '../../../../components/Apri.astro';
+
+:::caution[È una traccia mia, non una soluzione ufficiale]
+La consegna è della docente, il ragionamento e i **numeri** di questa pagina sono miei. Servono a mostrare **come si ragiona**: assunzioni e scelte vanno rifatte con il gruppo, perché all'esame vanno difese.
+:::
+
+Il testo originale da tenere aperto accanto: <Apri traccia="2026-27" />
+
+## 1. I Punti Ambigui
+
+La consegna lascia aperte diverse domande. Ognuna diventa **un'assunzione scritta**, e sono le domande più probabili alla discussione.
+
+| Domanda | Perché conta |
+| --- | --- |
+| Si può sostare **senza prenotare**? | La consegna registra l'inizio della sosta solo dopo una prenotazione. Senza, a chi si addebita? |
+| Chi garantisce che ha occupato il posto **proprio chi ha prenotato**? | Il SO vede solo libero o occupato, non il veicolo |
+| I SO **inviano** o vengono **interrogati**? | "Se non riceve dati" fa pensare a un push, ma va detto e tenuto coerente ovunque |
+| Una stazione è "disponibile" anche se il **posto** è occupato da chi non ricarica? | Cambia il numero restituito dalla ricerca |
+| Lo stato **guasta** comunicato da SGR genera una segnalazione? | La consegna parla solo di dati mancanti e di soglia superata |
+| Il SO smette di inviare **durante una sosta**: la sosta resta aperta? | Il posto diventa non disponibile, ma qualcuno deve comunque pagare |
+| Pagamento non riuscito: che cosa succede dopo? | La consegna si ferma all'avviso all'utente |
+| Una sosta a cavallo della **mezzanotte** in che giorno si conta? | Influenza le statistiche giornaliere |
+| Come entrano nell'occupazione media i posti **non disponibili**? | Cambia il denominatore |
+
+## 2. Le Assunzioni con i Numeri
+
+La consegna dice ogni quanto si ripetono le cose, ma **non quante sono**: niente numero di parcheggi, posti o utenti. Senza questi, le frequenze del sistema non si possono calcolare.
+
+Un esempio, da sostituire con valori vostri e possibilmente con una **fonte**:
+
+| Assunzione | Valore d'esempio |
+| --- | --- |
+| Parcheggi | 50 |
+| Posti per parcheggio | 100, quindi 5.000 in tutto |
+| Stazioni di ricarica | 10% dei posti, quindi 500 |
+| Stazioni in uso nel picco | 30%, quindi 150 |
+| Posti occupati nel picco | 80%, quindi 4.000 |
+| Durata media di una sosta | 2 h |
+| Soste al giorno | 4 per posto, quindi 20.000 |
+| Ricerche per ogni sosta | 3 |
+| Operatori collegati | 5 |
+| Peso di un messaggio | 200 byte |
+
+## 3. Architettura del Problema
+
+### Who
+
+| Attore | Tipo | Ruolo |
+| --- | --- | --- |
+| Utente | Persona | Cerca, prenota, paga |
+| Operatore di supervisione | Persona | Vede potenze, segnalazioni e statistiche, assegna interventi |
+| Tecnico di manutenzione | Persona | Riceve l'incarico, comunica inizio e fine |
+| SO, SGR | Sistemi | Sorgenti di dati |
+| SG, SP | Sistemi | Servizi interrogati |
+
+**Il tempo non è un attore**: scadenza dei 10 minuti, controllo dei dispositivi silenziosi e statistiche sono eventi temporali.
+
+### What e Where
+
+Informazioni da non dimenticare:
+
+- **Posto**, **Stazione**, **Parcheggio** con la **posizione**. Nei progetti passati la posizione mancante è stata segnalata: <Apri progetto="23-A" pag="10" />;
+- **StatoPosto** e **StatoStazione**, con l'istante dell'ultimo dato ricevuto;
+- **Potenza istantanea** (W o kW, un valore al secondo) e **Potenza media** (kW, sull'ultimo minuto): stessa unità, astrazione diversa;
+- **Soglia** per stazione;
+- **Prenotazione**, **Sosta**, **Ricarica**, **Pagamento**;
+- **Segnalazione** (dispositivo, tipo, istante) e **Intervento**;
+- **Statistica giornaliera**.
+
+Il posto ha uno stato che cambia nel tempo. Conviene disegnarlo:
+
+| Stato | Si entra quando | Si esce quando |
+| --- | --- | --- |
+| **Libero** | Il SO segnala libero | Prenotazione, o SO silenzioso |
+| **Prenotato** | Un utente prenota | Il SO segnala occupato, o passano 10 min |
+| **Occupato** | Il SO segnala occupato | Il SO segnala libero |
+| **Non disponibile** | Nessun dato da più di 30 s | Arriva un dato **valido** dal SO |
+
+La chiusura dell'intervento **non** rende disponibile il posto: serve un dato valido. È un dettaglio della consegna facile da perdere.
+
+### How, Why, When
+
+Le frequenze sono **di tutto il sistema**, e si ricavano dalle assunzioni:
+
+| | Attività | Why | Conto | Frequenza | Delay |
+| --- | --- | --- | --- | --- | --- |
+| A1 | Aggiorna stato posto | Evento (SO) | 5.000 ÷ 5 s | **1.000/s** | Pochi secondi |
+| A2 | Rileva SO silenziosi | Tempo | | Periodica | Entro 30 s dal silenzio |
+| A3 | Aggiorna stato stazione | Evento (SGR) | 500 ÷ 5 s | **100/s** | Pochi secondi |
+| A4 | Rileva stazioni silenziose | Tempo | | Periodica | Entro 15 s dal silenzio |
+| A5 | Acquisisci potenza | Evento o tempo | 150 ÷ 1 s | **150/s** | |
+| A6 | Mostra potenza agli operatori | Tempo | 5 ÷ 10 s | 0,5/s | 10 s |
+| A7 | Calcola potenza media e confronta | Tempo | 150 ÷ 60 s | 2,5/s | 1 min |
+| A8 | Cerca parcheggi | Evento (utente) | 2.000 soste/h × 3 | 1,7/s | Pochi secondi |
+| A9 | Prenota posto | Evento (utente) | 4.000 ÷ 2 h | 2.000/h ≈ 0,56/s | Immediato |
+| A10 | Annulla prenotazione scaduta | Tempo | | Meno di A9 | 10 min |
+| A11 | Registra inizio e fine sosta | Evento | 2 × 2.000/h | 1,1/s | |
+| A12 | Registra inizio e fine ricarica | Evento | | Meno di A11 | |
+| A13 | Calcola importo e chiedi pagamento | Sequenziale | Una per sosta | 0,56/s | 5 s |
+| A14 | Gestisci segnalazioni e interventi | Evento | | Rara | Minuti |
+| A15 | Calcola statistiche giornaliere | Tempo | 50 parcheggi | 50/giorno | Ore |
+
+:::tip[L'osservazione che cambia l'architettura]
+Arrivano **1.000** messaggi al secondo, ma i posti cambiano stato solo **1,1** volte al secondo: circa 900 volte meno. Quasi tutti i messaggi dicono "come prima". Servono per sapere che il sensore è vivo, non per aggiornare la disponibilità. **Dove** si filtrano è una delle decisioni principali.
+:::
+
+Un secondo conto utile: se per ogni ricerca si chiede a SG la distanza di **tutti** i 50 parcheggi, sono 1,7 × 50 ≈ **83 chiamate al secondo** a un servizio esterno. Una prima selezione con le coordinate, e poi SG solo per i candidati vicini, riduce il traffico e rispetta la consegna.
+
+Tra A5 e A7 serve un **buffer**: si accumulano 60 valori, che il calcolo consuma. Per A6 invece basta l'ultimo valore, quindi un **datastore**.
+
+## 4. Architettura Logica
+
+Servono almeno **due** partizionamenti confrontati. Due candidati sensati:
+
+| | **A. Per dominio** | **B. Per frequenza e location** |
+| --- | --- | --- |
+| Driver | Tipo di informazione (goods) | Frequenza, delay e posizione |
+| Componenti | Posti (A1, A2, A9-A11), Ricariche (A3-A7, A12), Ricerca (A8), Pagamenti (A13), Manutenzione (A14), Statistiche (A15) | **Acquisizione** (A1, A2) una per parcheggio. **Ricariche** (A3-A7, A12). **Servizi utente** (A8-A11, A13). **Supervisione** (A14, A15) |
+| Molteplicità | 1 ciascuno | 50 + 1 + N + 1 |
+| Punto forte | Responsabilità chiare, facili da modificare | Il traffico ad alta frequenza resta vicino ai sensori |
+| Punto debole | *Posti* mescola 1.000/s e 0,56/s | Più istanze e più flussi interni |
+
+La **molteplicità si ricava dai numeri**, e nei progetti passati è stata la parte più apprezzata (<Apri progetto="24-A" pag="38" />): 1.000/s ÷ 50 parcheggi = 20/s per istanza.
+
+Attenzione a **SGR**: è un sistema esterno unico, non un dispositivo nel parcheggio. Distribuire per luogo ha senso per i SO, meno per le stazioni.
+
+Per ognuno dei due: tabella delle attività, spread, interferenze, radar, pro e contro. Poi la scelta, **motivata**.
+
+## 5. Architettura Concreta
+
+| Flusso | Stile proposto | Perché |
+| --- | --- | --- |
+| SO → acquisizione | Push asincrono | Il sensore non deve aspettare. Il messaggio fa anche da heartbeat |
+| SGR → stato e potenza | Push o pull, **da decidere** | Dipende da che cosa offre SGR: è un'assunzione |
+| Acquisizione → disponibilità | Push asincrono, solo i **cambi** di stato | 900 volte meno messaggi |
+| Utente → prenotazione | **Sincrono** | Non può proseguire senza sapere se il posto è suo |
+| Ricerca → SG | Sincrono, con timeout | Serve la distanza per rispondere |
+| Fine sosta → pagamento | Control asincrono | Nessuno attende davanti alla sbarra |
+| Pagamento → SP | Sincrono, timeout di **5 s** | Lo chiede la consegna |
+| Segnalazione → operatori e tecnico | Push asincrono | Notifica |
+| Console operatori → potenza | Pull ogni 10 s | Il ritmo lo decide chi legge |
+| Timer → A2, A4, A7, A10, A15 | Control asincrono | Eventi temporali |
+
+**Dimensionamento**: se A1 dura 2 ms, il carico è 1.000 × 0,002 = 2 esecutori occupati, e con utilizzo massimo del 70% ne servono 2 / 0,7 ≈ 2,9 → **3**. Se invece c'è una istanza per parcheggio, il carico è 20 × 0,002 = 0,04 e basta un esecutore **sequenziale**.
+
+Con più esecutori, i messaggi dello **stesso posto** devono andare allo stesso esecutore, altrimenti "libero" e "occupato" possono invertirsi: è una farm **stateful**.
+
+### I Diagrammi di Sequenza da Fare
+
+1. **Prenotazione** riuscita, e **conflitto**: due utenti, stesso posto.
+2. Prenotazione **scaduta** dopo 10 minuti.
+3. SO silenzioso → segnalazione → intervento → **dato valido** → di nuovo disponibile.
+4. Fine sosta e pagamento, con esito e con **timeout** di SP.
+5. Potenza media sopra soglia.
+
+## 6. Architettura di Deployment
+
+| | Tutto centrale | Un nodo edge per parcheggio |
+| --- | --- | --- |
+| Traffico verso il centro | 1.000/s × 200 B = 200 KB/s, circa **17 GB al giorno** | Solo i cambi: 40.000 × 200 B = **8 MB al giorno** |
+| Se cade la rete | Tutti i posti del parcheggio diventano non disponibili dopo 30 s | Il nodo conserva i cambi e li invia dopo |
+| Amministrazione | Un solo sito | 50 nodi da gestire |
+
+200 KB/s sono circa 1,6 Mbit/s: **non è la banda a decidere**. A favore dell'edge pesano l'autonomia e il carico sul centro, contro pesano costi e gestione. Ammettere questo compromesso vale più che scegliere l'edge per moda.
+
+## 7. Qualità, Tattiche e Pattern
+
+È il punto 5 della consegna, e anche quello più facile da fare in modo generico. Per ogni attributo: **scenario → tattica → pattern → che cosa costa**. La teoria è in [Attributi di Qualità e Tattiche](../../teoria/03-attributi-di-qualita-e-tattiche/).
+
+| Attributo | Stimolo | Misura | Tattiche | Pattern |
+| --- | --- | --- | --- | --- |
+| **Disponibilità** | Un SO non invia dati | Segnalato entro 30 s, falsi allarmi sotto una soglia | **Heartbeat**: 6 messaggi persi | |
+| **Disponibilità** | SP non risponde | Utente avvisato in 5 s, **nessun importo perso o addebitato due volte** | Timeout, retry con chiave di idempotenza, coda persistente | Circuit breaker |
+| **Prestazioni** | 1.000 messaggi/s nel picco | Disponibilità aggiornata entro 5 s nel 99% dei casi | Limitare gli eventi, concorrenza, filtrare vicino alla sorgente | Publish-subscribe, load balancer |
+| **Integrità dei dati** | Due utenti prenotano lo stesso posto insieme | **Zero** doppie prenotazioni | Transazioni, operazione atomica | |
+| **Modificabilità** | Cambia il fornitore di pagamenti | Un solo componente modificato | Incapsulare, intermediario | Adapter |
+| **Sicurezza** | Accesso non autorizzato a posizioni e pagamenti | Bloccato e registrato | Autenticare, autorizzare, cifrare, audit trail | API gateway |
+
+Uno scenario completo, come va scritto:
+
+| Parte | Valore |
+| --- | --- |
+| **Sorgente** | Sistema di Pagamento esterno |
+| **Stimolo** | Nessuna risposta entro 5 s |
+| **Artefatto** | Componente Pagamenti |
+| **Ambiente** | Picco, 0,56 pagamenti al secondo |
+| **Risposta** | L'utente è avvisato, la richiesta resta registrata |
+| **Misura** | Avviso entro 5 s nel 99% dei casi, zero doppi addebiti |
+
+:::note[Un timeout non dice che cosa è successo]
+SP potrebbe aver eseguito il pagamento e risposto tardi. "Non completato" per l'utente e "eseguito" per la banca possono essere veri insieme. Serve una **riconciliazione**: è un ottimo argomento per la discussione.
+:::
