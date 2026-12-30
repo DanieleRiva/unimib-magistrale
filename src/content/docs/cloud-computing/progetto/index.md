@@ -1,12 +1,18 @@
 ---
 title: Final Project - Overview
-description: Optional final project of the Cloud Computing course - rules, deadline, the two proposals compared, how to choose, timeline and points to clarify with the lecturers.
+description: Optional final project of the Cloud Computing course - rules, deadline, our choice (Airflow), the two proposals compared, timeline and message to the lecturer.
 sidebar:
   order: 1
 ---
 
 :::note[Source]
 Announcement and files published on e-learning: *Final Project 1* (Microservices-based platform) and *Final Project 2* (Exploring K8s-related technologies), December 2026. Everything that is advice and not a rule is marked as such.
+:::
+
+:::tip[Decided: Proposal 2, with Airflow]
+Our project is an **Airflow pipeline on Kubernetes that reports the air quality of Italian cities**. The complete guide, from installation to demo, is on its own page: **[Our Project: Air Quality with Airflow](./00-air-quality-airflow/)**.
+
+**Still to do before starting**: register the group on e-learning and [write to the lecturer](#message-to-the-lecturer).
 :::
 
 ## The Rules in Brief
@@ -40,7 +46,7 @@ The announcement says that the project **adjusts** the grade by up to +3 **or do
 Three sources out of four treat the project as open to everyone, and they are the ones written specifically for it. The syllabus, however, is the official document, and read literally it **reserves the 3 points for those who attended the labs**.
 
 :::caution[What to do]
-If you attended at least 75% of the labs, the problem does not exist. If not, **get a written answer from the lecturer** before starting: the question is already in the [draft message](#to-clarify-with-the-lecturers) below.
+If you attended at least 75% of the labs, the problem does not exist. If not, **get a written answer from the lecturer** before starting: the question is already in the [message](#message-to-the-lecturer) below.
 :::
 
 ## The Two Proposals
@@ -66,15 +72,11 @@ You choose **one**:
 
 Common to both: groups of 2-3, public Git repository with an **open-source license**, **CI/CD**, **slides and demo**.
 
-### Which One to Choose?
+### Why Proposal 2
 
-**My advice for two people with the exam on 13 January: Proposal 2.** Between the exam and the deadline there are **19 days**. Proposal 1 requires three services, two databases, an external API, a pattern and a pipeline: it is feasible, but the work is wide, and every missing piece is a missing requirement. In Proposal 2 the maximum is the same, and time goes into understanding *one* thing well, which is also what the discussion checks.
+Between the partial exam of 13 January and the deadline there are **19 days**, with another exam in the middle. Proposal 1 requires three services, two databases, an external API, a pattern and a pipeline: it is feasible, but the work is wide, and every missing piece is a missing requirement. In Proposal 2 the maximum is the same, and time goes into understanding *one* thing well, which is also what the discussion checks.
 
-**Choose Proposal 1 instead if**:
-
-- you already have an application or a course project to turn into microservices
-- you want something bigger for your CV
-- you already know a web framework and Docker well.
+**Airflow** is one of the ideas in the document, which also suggests what to show: a download that fails, and only that step run again. If the installation gives too much trouble, the fallback is [KEDA](./02-kubernetes-technology/#example-a-keda-and-a-queue), already seen in the lab.
 
 ## Timeline
 
@@ -82,30 +84,31 @@ Suggested, for those who also take the second partial on **13 January** and [App
 
 | When | What |
 | --- | --- |
-| **By 31 December** | Choose the proposal, register the group, **write to the lecturer** with the idea (mandatory for Proposal 2). Holidays slow down replies: write early |
+| **By 31 December** | Register the group, **write to the lecturer** with the idea (mandatory for Proposal 2). Holidays slow down replies: write early |
 | **1 - 13 January** | **Study for the partial exam.** For the project, only create the repository and the license. The Kubernetes labs are useful for both |
-| **14 - 16 January** | Environment ready, technology installed, *hello world* deployed on the cluster |
-| **17 - 20 January** | Application working **locally**, with containers, then the first manifests |
-| **21 - 24 January** | The feature works on Kubernetes, with a minimal **CI/CD pipeline**. From here on there is always something to deliver |
-| **25 - 28 January** | Pause for the exam. A member without exams can write the README |
-| **29 - 30 January** | Demo from start to finish on a **clean cluster**, fixes, slides |
+| **14 - 15 January** | [Steps 1-3](./00-air-quality-airflow/#step-1-the-tools): tools, code, tests, image |
+| **16 - 18 January** | [Step 4](./00-air-quality-airflow/#step-4-airflow-on-the-cluster): Airflow on the cluster, the workflow is green |
+| **19 - 22 January** | [Steps 5-6](./00-air-quality-airflow/#step-5-the-pipeline-github-actions): GitHub Actions and Argo CD. From here on there is always something to deliver |
+| **23 - 24 January** | [Demo](./00-air-quality-airflow/#the-demo) tried in full, first version of the README |
+| **25 - 28 January** | Pause for the exam. A member without exams can improve the README |
+| **29 - 30 January** | Everything again on a **clean cluster**, fixes, slides |
 | **31 January** | Rehearsal, video of the demo as a backup, **submission** |
 | **1 February** | Official deadline, kept as a margin |
 
 :::caution[Checkpoint: 24 January]
-If the feature does not work on the cluster by this date, **reduce the scope**: one service less, a simpler pipeline. Three days after the exam are enough to polish a project, not to build it.
+If the pipeline does not reach the cluster by this date, **add nothing else** to the workflow and work only on that. Three days after the exam are enough to polish a project, not to build it.
 :::
 
 :::tip[Do not leave the pipeline for last]
-A simple application **with** a working pipeline is worth more than a rich one without. As soon as the first service answers on Kubernetes, set up [CI/CD](./03-cicd-and-delivery/). Everything else will be deployed automatically from then on.
+A simple application **with** a working pipeline is worth more than a rich one without. As soon as the workflow is green on Kubernetes, set up [CI/CD](./03-cicd-and-delivery/). Everything else will be deployed automatically from then on.
 :::
 
 ### Dividing the Work
 
 | Person A | Person B | Together |
 | --- | --- | --- |
-| Application and Dockerfile | Cluster and manifests | Architecture and choices |
-| Tests | CI/CD pipeline | README, slides, rehearsal |
+| Workflow, logic and tests | Cluster and `values.yaml` | Message to the lecturer, choices |
+| Dockerfile and GitHub Actions | Argo CD | README, slides, rehearsal |
 
 Then **explain your part to each other**: any question can be addressed to either of you. Commit from **both accounts**, so that the Git history shows both contributions.
 
@@ -118,7 +121,7 @@ Then **explain your part to each other**: any question can be addressed to eithe
 | **Ubuntu VM** | The course guide uses Ubuntu 24.04 with Multipass or VirtualBox |
 | **Cloud (Amazon EKS, ...)** | The most realistic, but it **costs money**: set a spending limit and delete everything at the end |
 
-A local cluster is enough: Proposal 1 explicitly mentions Minikube.
+A local cluster is enough: Proposal 1 explicitly mentions Minikube. **For our project we use kind**, as explained in the [guide](./00-air-quality-airflow/#step-1-the-tools).
 
 ## To Clarify with the Lecturers
 
@@ -133,35 +136,56 @@ The documents contradict each other in some points. Here is what to ask, and wha
 | **How it combines with the partials** | Not specified | Ask |
 | **Lab attendance** | The syllabus links the 3 points to it, the other sources do not | Ask, [see above](#do-you-need-to-have-attended) |
 
-Draft message for the forum (preferred by the document) or by email:
+## Message to the Lecturer
+
+Registering the group on e-learning is **not enough**. The document of Proposal 2 also asks to *"discuss your idea with the instructor and agree on what you will demonstrate"* before beginning.
+
+**Description of the group**, for e-learning:
 
 ```text
-Subject: Final project - group and proposal
+Airflow on Kubernetes: a pipeline that collects and analyses air quality data for
+Italian cities, with recovery from failed steps (Proposal 2)
+```
 
-Good morning Professor,
-we are a group of two students (names, student IDs) and we would like to do the
-optional final project, proposal 2.
+**Message**, for the forum or by email:
 
-Technology: KEDA (event-driven autoscaling).
-Application: a small service that receives jobs through a web page and puts them
-in a RabbitMQ queue, and a worker that processes them.
-Feature to demonstrate: the worker scales from 0 to N according to the queue
-length, and goes back to 0 when the queue is empty.
-Delivery: Git repository, Kubernetes manifests, GitHub Actions + Argo CD.
+```text
+Subject: Cloud Computing final project: proposal 2 with Apache Airflow
 
-Is this idea suitable, and is there anything you would like us to demonstrate in
-particular? Is the deadline 1 February 2027 also for the presentation, or only for
-the repository?
+Good morning Professors,
 
-Finally, is the project open also to students who did not attend the laboratories?
-The syllabus seems to link these 3 points to attendance.
+we are a group of two students, [Name Surname, student ID] and [Name Surname,
+student ID], and we would like to do the optional final project, proposal 2
+(Exploring a Kubernetes Technology).
 
-Thank you,
-...
+Our idea is an Apache Airflow workflow on Kubernetes that runs every day and
+compares the air quality of some Italian cities:
+1. it downloads the hourly PM2.5 values of the last 7 days for Milan, Turin and
+   Rome from the public Open-Meteo API;
+2. it computes the daily means and counts the days above the WHO guideline;
+3. it generates a report with the ranking of the cities.
+
+In the live demo we would run the workflow and show the report. Then, to show what
+Airflow adds compared to a simple script, we would simulate an error in the
+download of one city and rerun only that step, without repeating the others.
+
+The project will be in a Git repository, with a CI/CD pipeline based on GitHub
+Actions and Argo CD.
+
+Is this idea suitable, and is there anything specific you would like us to
+demonstrate? Is 1 February 2027 the deadline for the repository only, or also for
+the presentation?
+
+Finally, is the project also open to students who did not attend the laboratories?
+
+Thank you for your time.
+Kind regards,
+[Name Surname] and [Name Surname]
 ```
 
 ## Where to Go Next
 
-1. [Proposal 1: Microservices Application](./01-microservices-application/) - requirements explained, example architecture, manifests.
-2. [Proposal 2: Kubernetes Technology](./02-kubernetes-technology/) - requirements, ideas compared, examples.
-3. [CI/CD, README and Presentation](./03-cicd-and-delivery/) - common to both.
+1. **[Our Project: Air Quality with Airflow](./00-air-quality-airflow/) - the guide to follow.**
+2. [Proposal 1: Microservices Application](./01-microservices-application/) - requirements explained, example architecture, manifests.
+3. [Proposal 2: Kubernetes Technology](./02-kubernetes-technology/) - requirements, ideas compared, examples.
+4. [CI/CD, README and Presentation](./03-cicd-and-delivery/) - common to both.

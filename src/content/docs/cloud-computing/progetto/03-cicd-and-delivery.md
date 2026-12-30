@@ -9,6 +9,10 @@ sidebar:
 Both proposals require a CI/CD pipeline that **builds and deploys**, a repository with an open-source license, slides and a demo. How to do it is up to you: this page is a **suggested method**. The theory is on the [DevOps](../../teoria/11-devops/) page.
 :::
 
+:::tip[For our project]
+This page explains the method in general. The files ready for Airflow are in [Our Project](../00-air-quality-airflow/#step-5-the-pipeline-github-actions).
+:::
+
 ## The Problem with a Local Cluster
 
 Building images in a pipeline is easy. **Deploying** is less so: the GitHub servers **cannot reach a cluster on your laptop**. There are three ways out:
@@ -76,22 +80,22 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Test
         run: |
           pip install -r services/api/requirements.txt pytest
           pytest services/api
 
-      - uses: docker/setup-qemu-action@v3
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: services/api
           push: true

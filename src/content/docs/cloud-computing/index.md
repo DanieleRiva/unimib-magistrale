@@ -20,7 +20,7 @@ The course covers models and technologies to design, develop and manage cloud ap
 | Services computing: service science, microservices, DevOps, DataOps (Topic 02) | [Theory 8-12](./teoria/08-service-science/), **second partial** |
 | Computing continuum: edge, fog, Web of Things (Topic 03) | [Theory 13-14](./teoria/13-edge-fog-computing/), **second partial** |
 | Resource management and Kubernetes | [Lab 6-10](./laboratorio/06-kubernetes/), **second partial** |
-| Optional final project | [Final Project](./progetto/) |
+| Optional final project | [Final Project](./progetto/), and the guide to [our project with Airflow](./progetto/00-air-quality-airflow/) |
 
 | Notes | Source | Topic |
 | --- | --- | --- |

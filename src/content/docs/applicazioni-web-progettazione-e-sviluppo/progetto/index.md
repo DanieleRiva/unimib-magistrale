@@ -1,7 +1,8 @@
 ---
 title: Progetto Facoltativo
-description: Regole ufficiali, requisiti, punti, scadenza del 12 febbraio 2027, idee con API verificate, piano di lavoro e checklist del progetto di Applicazioni Web.
+description: Regole ufficiali, requisiti, punti, scadenza del 12 febbraio 2027, il progetto scelto (ricettario con Vite, Tailwind e Open Food Facts), piano di lavoro e checklist del progetto di Applicazioni Web.
 sidebar:
+  label: Regole e Piano
   order: 1
 ---
 
@@ -71,15 +72,116 @@ L'annuncio supera i dubbi precedenti: il syllabus parlava di 4 punti, la present
 - **Informatica**: il form è intitolato *TTC*. L'annuncio non esclude gli altri corsi di laurea, ma chi è di Informatica può chiedere una conferma rispondendo allo stesso thread.
 :::
 
-## Idee
+## Il Progetto Scelto: Ricettario con Prodotti Veri
 
-Ho provato queste API il 29 dicembre 2026: rispondono, non richiedono una chiave e accettano richieste dal browser ([CORS](../laboratorio/07-ajax-fetch-e-json/#cors)).
+:::tip[Come si fa]
+La [guida passo per passo](./01-da-nextjs-a-vite/) porta il ricettario esistente da Next.js a **Vite, Tailwind e Open Food Facts**. Questa pagina spiega che cosa si fa e perché.
+:::
+
+Un ricettario in cui gli ingredienti **non si scrivono a mano**: si cercano su [Open Food Facts](https://world.openfoodfacts.org/) e si scelgono tra i prodotti veri del supermercato. Da ogni prodotto arrivano foto, marca, Nutri-Score, allergeni e calorie.
+
+> Scrivo "farina 00", vedo quelle di Chiavazza, Parri ed Eurospin, scelgo la mia e aggiungo "300 g".
+
+È un'idea più originale di un ricettario che mostra ricette prese da un servizio, e il servizio esterno ha un ruolo vero: senza, non si crea la ricetta.
+
+### Come Copre i Requisiti
+
+| Requisito | Come |
+| --- | --- |
+| **Servizio esterno** | Ricerca e scheda dei prodotti da Open Food Facts |
+| **Elenco e card** | I risultati della ricerca, con un pulsante che alterna i due formati. Lo stesso per le ricette |
+| **Dettaglio** | Pagina del **prodotto**: foto, Nutri-Score, allergeni, valori nutrizionali. Pagina della **ricetta**, con i suoi prodotti |
+| **Filtri** | Ricette per tipo, difficoltà, piccantezza, stagione e tempo. Prodotti con foto e per Nutri-Score |
+| **Tecnologie di contorno** | Tailwind, TypeScript, Formik. Come extra, un database e l'accesso degli utenti |
+
+:::tip[Perché elenco e card anche per i prodotti]
+Il requisito parla dei dati "che il sistema presenta", con **almeno una parte** dal servizio esterno. Se elenco, card e dettaglio esistono anche per i prodotti, il requisito è coperto senza discussioni.
+:::
+
+### Il Flusso
+
+```text
+testo + Invio → risultati (elenco o card) → scelta → scheda completa → quantità → salvata nella ricetta
+                 1ª chiamata: ricerca                2ª chiamata: prodotto
+```
+
+Le chiamate sono **due** perché la ricerca non restituisce gli allergeni. Il codice, provato il 30 dicembre 2026, è nella [guida](./01-da-nextjs-a-vite/#il-servizio).
+
+Che cosa si salva per ogni ingrediente:
+
+```javascript
+{
+    text: 'Farina 00',
+    quantity: '300',
+    unit: 'g',
+    product: { code: '8009550006342', name: 'Farina 00', brand: 'Il Molino Chiavazza', /* ... */ }
+}
+```
+
+Si salva una **copia** dei dati del prodotto, non solo il codice: così la ricetta si apre anche quando Open Food Facts non risponde, e senza una chiamata per ogni ingrediente.
+
+### Le Regole da Rispettare
+
+:::danger[Mai scrivere "senza allergeni"]
+I dati sono inseriti dagli utenti e spesso mancano. Nella prova, una **farina 00** risultava con l'elenco degli allergeni **vuoto**, benché contenga glutine. Un elenco vuoto significa "non lo so": va mostrato **"Allergeni non indicati"**. Lo stesso vale per la ricetta: accanto agli allergeni trovati va scritto quali ingredienti hanno dati incompleti.
+:::
+
+| Problema | Soluzione |
+| --- | --- |
+| **Limiti d'uso**: 10 ricerche e 15 schede al minuto per indirizzo IP. La documentazione **vieta** la ricerca a ogni tasto premuto | Cercare solo con **Invio** o un pulsante, e tenere in memoria le ricerche già fatte |
+| **Il servizio può non rispondere** | Messaggio chiaro, pulsante "Riprova", e possibilità di continuare a scrivere la ricetta |
+| **Prodotti incompleti**: senza foto, marca o Nutri-Score | Ogni campo è facoltativo: immagine sostitutiva, "Nutri-Score non disponibile" |
+| **Valori sbagliati**: un prodotto "uova" indicava 535 kcal per 100 g | Presentare le calorie come **stima** |
+| **Ingredienti sfusi**: basilico fresco, sale, acqua | Un'opzione di riserva, "Non lo trovo: lo scrivo io", che salva solo il testo, con `product: null` |
+| **Calorie con unità diverse** | Calcolarle solo per grammi e millilitri. Per "2 uova" o "q.b." non si può |
+
+**Dal browser o dal server?** Meglio dal **browser**: Open Food Facts lo permette ([CORS](../laboratorio/07-ajax-fetch-e-json/#cors)), e il limite vale per ogni utente. Dal server, tutti gli utenti condividerebbero lo stesso indirizzo IP. In più si usano `fetch` e lo stato di React, che servono per lo scritto.
+
+I dati sono con licenza ODbL: va **citata la fonte** nell'app, con un link.
+
+### Le Versioni
+
+| Versione | Che cosa comprende |
+| --- | --- |
+| **1. Minima**, già consegnabile | Ricerca, elenco e card, pagina del prodotto, filtri. Ricette create con i prodotti scelti, salvate nel browser |
+| **2. Completa** | Allergeni e calorie stimate della ricetta, ricavati dai prodotti |
+| **3. Extra** | Accesso e ricette condivise con Supabase, oppure lista della spesa con le quantità sommate |
+
+### Partire da un Proprio Ricettario
+
+Il ricettario esiste già in Next.js, con Tailwind. Grafica, card, filtri e creazione guidata **si riusano**; lettura e salvataggio dei dati **si riscrivono**, perché stavano sul server; la parte dei prodotti è **nuova**. Stima: 12-16 ore, nei sette passi della [guida](./01-da-nextjs-a-vite/).
+
+Il vecchio ricettario non si tocca: si lavora in un repository nuovo, con ricette di esempio scritte da capo.
+
+:::caution[Riusare codice proprio]
+- **Va dichiarato**: che cosa esisteva già e che cosa è nuovo. Conviene chiederlo al docente prima di iniziare.
+- **In due**, entrambi devono saper spiegare **tutto** il codice, anche quello vecchio.
+- Grafica, illustrazioni e testi devono essere propri: ispirarsi a un sito va bene, copiarlo no. Il plagio vale 0 punti.
+- Niente dati personali o di famiglia nella versione consegnata. Se serve l'accesso, si prepara un **account di prova** per il docente.
+:::
+
+### Perché Vite
+
+La scelta è **Vite con React Router**, gli strumenti del corso. Next.js non era escluso, e tenerlo avrebbe richiesto meno lavoro. Passare a Vite però ha due vantaggi:
+
+- **serve per lo scritto**: `useEffect`, dipendenze, cleanup e React Router sono centrali nel corso, mentre con Next.js spesso si evitano;
+- **semplifica la consegna**: niente server, niente database, niente account di prova.
+
+| | Next.js | Vite + React Router |
+| --- | --- | --- |
+| **Rotte** | Dalle cartelle in `app/` | Scritte in `<Routes>` |
+| **Parametri** | `[id]` | `:id`, letto con `useParams()` |
+| **Link** | `<Link href>` | `<Link to>` |
+| **Dati** | Anche nei Server Component | Solo nel browser: `useEffect` e `fetch` |
+| **Server** | Incluso | Assente: `localStorage`, o un servizio esterno |
+
+## Alternative
+
+Se il progetto scelto non andasse bene, queste API rispondono, non richiedono una chiave e accettano richieste dal browser. Le ho provate il 29 dicembre 2026.
 
 | Idea | API | Filtri possibili | Nota |
 | --- | --- | --- | --- |
 | **Catalogo di serie TV** | [TVmaze](https://www.tvmaze.com/api) | Genere, lingua, voto, anno | **La più semplice**: una chiamata restituisce circa 240 serie complete di immagini |
-| **Dispensa e ricette** | [Open Food Facts](https://world.openfoodfacts.org/) | Categoria, allergeni, Nutri-Score | **La più originale**: [spiegata sotto](#esempio-dispensa-e-ricette) |
-| **Ricettario** | [TheMealDB](https://www.themealdb.com/api.php) | Categoria, cucina, ingrediente | Un filtro alla volta sul server, gli altri sul client |
 | **Libreria** | [Open Library](https://openlibrary.org/developers/api) | Autore, anno | Catalogo enorme: ricerca e paginazione. Copertine a volte mancanti |
 | **Galleria d'arte** | [Art Institute of Chicago](https://api.artic.edu/docs/) | Artista, periodo | Molto visiva. Da verificare il caricamento delle immagini |
 
@@ -120,101 +222,19 @@ Per *Lost* restituisce J. J. Abrams, Damon Lindelof e Jeffrey Lieber. È un buon
 
 I dati di TVmaze sono con licenza CC BY-SA: va **citata la fonte** nell'app.
 
-### Esempio: Dispensa e Ricette
-
-Un'app che sa **che cosa hai in casa** e ti dice che cosa puoi cucinare. A differenza di un ricettario, i dati esterni non sono ricette già pronte, ma **prodotti veri del supermercato**, da [Open Food Facts](https://world.openfoodfacts.org/).
-
-| Requisito | Come |
-| --- | --- |
-| Servizio esterno | Codice a barre o ricerca, e arrivano nome, marca, foto, Nutri-Score, allergeni, calorie |
-| Elenco e card | La **dispensa**: i prodotti che hai in casa |
-| Dettaglio | Valori nutrizionali, allergeni, scadenza, ricette che lo usano |
-| Filtri | Categoria, allergeni, Nutri-Score, in scadenza |
-| Funzione distintiva | Le **tue ricette**, ordinate per ingredienti già in casa, e la **lista della spesa** con quelli mancanti |
-
-| Versione | Che cosa comprende |
-| --- | --- |
-| **1. Minima**, già consegnabile | Ricerca del prodotto, dispensa in elenco e card, dettaglio, filtri |
-| **2. Completa** | Ricette proprie, "che cosa posso cucinare", lista della spesa |
-| **3. Extra** | Scansione con la fotocamera, dispensa condivisa in famiglia con Supabase |
-
-Le due chiamate che servono:
-
-```javascript
-const FIELDS = 'code,product_name,brands,quantity,image_front_small_url,' +
-               'nutriscore_grade,allergens_tags,categories_tags,nutriments';
-
-// un prodotto, dal codice a barre
-const byCode = (code) =>
-    `https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=${FIELDS}`;
-
-// ricerca per nome
-const byName = (text) =>
-    `https://search.openfoodfacts.org/search?q=${encodeURIComponent(text)}&langs=it&page_size=20`;
-```
-
-Provate il 29 dicembre 2026 con prodotti italiani: funzionano senza chiave e dal browser. Per esempio, `8076800195057` sono gli Spaghetti n. 5 Barilla.
-
-:::caution[Che cosa può andare storto]
-- **I dati sono inseriti dagli utenti**: nomi in altre lingue, campi mancanti. Ogni campo va considerato facoltativo.
-- **La ricerca a volte non risponde**: un altro indirizzo di ricerca, `/api/v2/search`, ha dato un errore 503 in una prova su tre. Servono un messaggio chiaro, e il salvataggio dei prodotti già scaricati.
-- **Collegare prodotti e ingredienti** è la parte difficile. "Spaghetti n. 5" non è "pasta": la soluzione semplice è far scegliere all'utente l'ingrediente, quando aggiunge il prodotto.
-- **La fotocamera**: l'API `BarcodeDetector` non è disponibile in tutti i browser, quindi serve una libreria. L'inserimento a mano del codice va previsto comunque.
-:::
-
-I dati sono con licenza ODbL: va **citata la fonte**.
-
-### Next.js o Vite?
-
-L'annuncio ammette tecnologie non viste a lezione, quindi Next.js non è escluso. La scelta dipende da dove si parte:
-
-- **da zero**: conviene **Vite con React Router**, quello usato nel corso;
-- **da un proprio progetto in Next.js** già funzionante: conviene **tenere Next.js**. Riscriverlo costa giorni e non dà punti.
-
-Le differenze sono poche:
-
-| | Next.js | Vite + React Router |
-| --- | --- | --- |
-| **Rotte** | Dalle cartelle in `app/` | Scritte in `<Routes>` |
-| **Parametri** | `[id]` | `:id`, letto con `useParams()` |
-| **Link** | `<Link href>` | `<Link to>` |
-| **Dati** | Anche nei Server Component | Solo nel browser: `useEffect` e `fetch` |
-| **Server** | Incluso | Assente: serve un servizio esterno |
-
-Il punto da ripassare è la riga **Dati**: `useEffect`, dipendenze e cleanup sono centrali nel corso, mentre con Next.js spesso si evitano.
-
-### Partire da un Proprio Ricettario
-
-Un ricettario personale ha di solito già elenco, card, dettaglio e filtri. Quello che gli manca è l'unico requisito che non si può saltare: il **servizio esterno**. Il lavoro da fare, in ordine:
-
-| Passo | Che cosa | Perché |
-| --- | --- | --- |
-| **1** | **Strutturare gli ingredienti**: nome, quantità, unità, al posto di un testo libero | Senza, non si possono sommare quantità né collegare prodotti |
-| **2** | **Collegare Open Food Facts**: l'utente associa un ingrediente a un prodotto, da cui arrivano foto, Nutri-Score, allergeni e calorie | È il requisito obbligatorio |
-| **3** | **Lista della spesa** dalle ricette scelte, con le quantità sommate | Funzione distintiva, e motiva i passi 1 e 2 |
-| **4** | **Filtri** su allergeni e Nutri-Score, ricerca per testo | Valutati esplicitamente |
-| **5** | **Documentazione tecnica** e pulizia del codice | Necessaria per i 5 punti |
-
-I passi 1, 2 e 5 bastano per consegnare. La chiamata a Open Food Facts va fatta dal **server**, con i risultati salvati: così l'app funziona anche quando il servizio non risponde.
-
-:::caution[Riusare codice proprio]
-- **Va dichiarato**: che cosa esisteva già e che cosa è nuovo. Conviene chiederlo al docente prima di iniziare, e lavorare in un repository nuovo.
-- **In due**, entrambi devono saper spiegare **tutto** il codice, anche quello vecchio.
-- Grafica, illustrazioni e testi devono essere propri: ispirarsi a un sito va bene, copiarlo no. Il plagio vale 0 punti.
-- Niente dati personali o di famiglia nella versione consegnata. Se serve l'accesso, si prepara un **account di prova** per il docente.
-:::
-
 ## Struttura Consigliata
 
 ```text
 src/
-├── main.jsx
-├── App.jsx              # layout e rotte
-├── views/               # una pagina ciascuno
+├── main.tsx
+├── App.tsx              # layout e rotte
+├── types.ts             # Prodotto, Ingrediente, Ricetta
+├── pages/               # una pagina ciascuno
 ├── components/          # parti riusabili
-├── viewmodels/          # custom hook con stato e comandi
-├── services/            # chiamate alle API, localStorage
-└── assets/
+├── hooks/               # custom hook
+├── services/            # Open Food Facts, ricette in localStorage
+├── lib/                 # funzioni pure
+└── data/                # ricette di esempio
 ```
 
 Separare i **servizi** ha un vantaggio immediato: se l'API cambia, si modifica un solo file.
@@ -225,10 +245,10 @@ Un piano compatibile con gli [esami di gennaio](../esami/#calendario-fino-al-19-
 
 | Quando | Che cosa |
 | --- | --- |
-| **Entro il 31 dicembre** | Compilare il **form**, scegliere l'idea e l'eventuale compagno |
-| **20 - 22 gennaio** | Mentre si studia React: scheletro con Vite, rotte, elenco dall'API. Vale come **esercizio per lo scritto** |
-| **2 - 3 febbraio** | Card, elenco, dettaglio, filtri. **Primo deployment** |
-| **4 - 5 febbraio** | Caricamento ed errori, stile. La funzione distintiva **solo se** il resto è finito |
+| **Entro il 31 dicembre** | Compilare il **form**, scegliere l'eventuale compagno |
+| **20 - 22 gennaio** | Mentre si studia React: [passi 1 e 2](./01-da-nextjs-a-vite/#1-il-progetto-nuovo) della guida, cioè progetto Vite e **ricerca dei prodotti**. Vale come **esercizio per lo scritto**, ed è già l'inizio del progetto |
+| **2 - 3 febbraio** | [Passi 3 e 4](./01-da-nextjs-a-vite/#3-portare-linterfaccia): interfaccia e ricette. **Primo deployment** |
+| **4 - 5 febbraio** | [Passi 5 e 6](./01-da-nextjs-a-vite/#5-gli-ingredienti-dai-prodotti): ingredienti dai prodotti, allergeni, rifinitura |
 | **6 febbraio** | Documentazione, pulizia del repository |
 | **7 febbraio** | Prova da telefono e da un altro computer, **consegna** |
 | **8 - 11 febbraio** | Solo Architettura del Software |
@@ -237,7 +257,7 @@ Un piano compatibile con gli [esami di gennaio](../esami/#calendario-fino-al-19-
 Il primo deployment va fatto **presto**: gli errori di `base` e di maiuscole si risolvono meglio quando il codice è poco.
 
 :::tip[Se il tempo non basta]
-Rinuncia nell'ordine a: extra avanzato, preferiti o altre funzioni distintive, animazioni. **Non** rinunciare a filtri, aspetto e documentazione, che sono valutati esplicitamente.
+Rinuncia nell'ordine a: Supabase, calorie, preferiti, animazioni. **Non** rinunciare a filtri, aspetto e documentazione, che sono valutati esplicitamente.
 :::
 
 ## Prepararsi alla Discussione

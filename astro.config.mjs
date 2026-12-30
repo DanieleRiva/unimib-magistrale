@@ -216,7 +216,8 @@ const sidebarCorsi = [
 
             {
                 label: '🚀 Progetto Facoltativo',
-                link: '/applicazioni-web-progettazione-e-sviluppo/progetto/'
+                collapsed: true,
+                autogenerate: { directory: 'applicazioni-web-progettazione-e-sviluppo/progetto' }
             },
         ]
     },

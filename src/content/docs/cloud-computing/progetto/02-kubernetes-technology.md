@@ -9,6 +9,10 @@ sidebar:
 The requirements come from the PDF *Exploring a Kubernetes Technology*, 2026-27. Knative and Airflow are ideas from the document, together with Helm, Kustomize and the extension of a lab exercise. The other ideas, the code and the advice are **mine**.
 :::
 
+:::tip[Our choice: Airflow]
+This page explains the requirements and compares the ideas. The project we are doing has its own step-by-step guide: **[Our Project: Air Quality with Airflow](../00-air-quality-airflow/)**.
+:::
+
 **Goal**: explore a **Kubernetes-related technology** by building a **small application** that uses it, and **demonstrate one of its features**.
 
 ## Requirements
@@ -56,7 +60,7 @@ The key word is **observable**. It is not enough for the tool to be installed: t
 3. **Can it be installed on your laptop?** Try it **before** proposing it.
 :::
 
-**My advice**: **KEDA with a queue** or **Knative**. Both have a very clear visual effect (Pods that appear and disappear), are linked to what was done in class ([autoscaling](../../laboratorio/09-kubernetes-autoscaling-operators/#keda), [serverless](../../teoria/07-serverless/)) and leave time for the pipeline. *Helm* and *Kustomize* alone are easy but show little: they work better as an **addition**.
+**The fastest alternatives to Airflow** are **KEDA with a queue** and **Knative**. Both have a very clear visual effect (Pods that appear and disappear), are linked to what was done in class ([autoscaling](../../laboratorio/09-kubernetes-autoscaling-operators/#keda), [serverless](../../teoria/07-serverless/)) and leave time for the pipeline. *Helm* and *Kustomize* alone are easy but show little: they work better as an **addition**.
 
 ## Example A: KEDA and a Queue
 
@@ -162,6 +166,8 @@ This single object creates everything: Deployment, route, revisions, autoscaling
 
 ## Example C: Airflow
 
+This is the general idea. The version we are building is in the [complete guide](../00-air-quality-airflow/).
+
 **Problem**: a pipeline of several steps with a script in cron. If the third step fails, everything has to be restarted, and nobody notices.
 
 ```python
@@ -187,7 +193,7 @@ dataset_report()
 
 **Demo**: a wrong URL makes `download` fail. The interface shows the red task, the retries and the following tasks blocked. Fix the URL, press *Clear* on **that task only**, and the flow resumes from there.
 
-**Points for the discussion**: how data pass between tasks (each task can run in a different Pod, so a **local file is not enough**: you need a shared volume or object storage); the link with [DataOps](../../teoria/12-dataops-mlops/#dataops).
+**Points for the discussion**: how data pass between tasks (with the `KubernetesExecutor` each task runs in a different Pod, so a **local file is not enough**: small data go through **XCom**, large data need a shared volume or object storage); the link with [DataOps](../../teoria/12-dataops-mlops/#dataops).
 
 :::caution
 Airflow needs a database, a scheduler and a web server: several GB of RAM. Try it on your laptop first. The snippet uses the syntax of **Airflow 3**. In version 2 the import is `from airflow.decorators import dag, task`.
@@ -196,7 +202,7 @@ Airflow needs a database, a scheduler and a web server: several GB of RAM. Try i
 ## Working Method
 
 1. **Install the technology and follow its official tutorial**, without your application. One evening. If it does not work, change idea at once.
-2. **Write to the lecturer** with technology, application and feature: see the [draft message](../#to-clarify-with-the-lecturers).
+2. **Write to the lecturer** with technology, application and feature: see the [message](../#message-to-the-lecturer).
 3. **Smallest possible application** that shows the feature.
 4. **Manifests** in the repository, including the installation of the technology with a **fixed version**.
 5. **[CI/CD pipeline](../03-cicd-and-delivery/)**.
