@@ -9,6 +9,23 @@ sidebar:
 Topic 02, slides *From Services Computing to Service Science*. This is the first lecture of the **second partial**. It is a conceptual lecture: definitions and comparisons matter more than technical details. Edge computing is only introduced here and has [its own page](../13-edge-fog-computing/).
 :::
 
+## The Thread of the Lecture
+
+The topics look unrelated, but each one follows from the one before:
+
+1. Physical objects get connected and start to offer **services** ([IoT and servitization](#convergence-cloud-iot-and-services)).
+2. Applications are then built by **combining services**, often made by others ([services computing](#services-computing)).
+3. Many providers and users that depend on each other form an **ecosystem**, where services must be able to find and understand each other ([software ecosystems](#software-ecosystems)).
+4. If others can use a service, it can also be **sold** ([API economy](#api-economy)).
+5. The same idea works on a larger scale: **whole systems** cooperate, even inside a single company ([systems of systems](#systems-of-systems)).
+6. All this mixes technology, people and business, so a discipline is needed to study them **together** ([service science](#service-science)).
+
+In one sentence: **everything becomes a service, and value comes from combining services**.
+
+:::note[Beyond the slides]
+This section, the sentences that link one topic to the next and the boxes with this title are not in the slides. They only connect and explain the original content.
+:::
+
 ## Convergence: Cloud, IoT and Services
 
 The lecture starts from one observation: cloud, mobile, social, analytics and the **Internet of Things** are converging. Three worlds that used to be separate, the **IT world**, the **human world** and the **physical world** of devices and sensors, now form single applications.
@@ -25,6 +42,8 @@ Older definitions focus on **connectivity and sensors**. Newer ones stress **ubi
 
 ### Servitization
 
+The IoT gives objects a connection. Servitization is what we do with it: we use the connection to offer a service.
+
 :::tip[Definition]
 **Servitization** of the real world is the transformation of physical objects and environments into **service-based systems**, by embedding connectivity, sensors and smart technologies.
 :::
@@ -38,6 +57,8 @@ A product is no longer a static, standalone thing: it provides a **continuous, d
 **Example.** A customer enters a shop with a smartphone and becomes part of an ecosystem made of the shop's sensors, services that read the retailer's information system, and external Internet services.
 
 ### Smart Systems
+
+The shop already needs sensors, company systems and Internet services at the same time. When all these levels work together, we have a smart system.
 
 A **smart system** combines all levels: **device + edge + cloud + enterprise computing**.
 
@@ -55,6 +76,8 @@ Building such a system raises these **challenges**:
 So the **objectives** are to understand **when and what data can be analyzed close to where it is captured**, and to use resources near the edge under constraints of cost, security and QoS.
 
 ## Services Computing
+
+If everything offers a service, we need a method to design, combine and manage services. This is the subject of services computing.
 
 :::tip[Definition]
 **Services Computing** is a field of computer science that focuses on **designing, developing, deploying and managing services**, to enable efficient and scalable interactions between software systems.
@@ -75,11 +98,17 @@ It is a change of perspective compared to classical distributed systems:
 
 ### What Is a System?
 
+The word *system* returns in the rest of the lecture (ecosystem, system of systems, service system), so the slides stop to define it.
+
 :::tip[Definition]
 A **system** is any set of variables selected by an observer to identify the fundamental **objects**, their influential **attributes** and the **relationships** among them that result in a phenomenon.
 :::
 
 Objects can be tangible or intangible, and there are relationships both among objects and among their attributes.
+
+:::note[Beyond the slides: in simple terms]
+A system is some parts, their properties, and the links that make them produce something together. In the table below, the row that matters for this lecture is the last one: **services are socio-technological systems**, made of technology *and* people.
+:::
 
 | Type | Key characteristic | Examples |
 | --- | --- | --- |
@@ -88,6 +117,8 @@ Objects can be tangible or intangible, and there are relationships both among ob
 | **Socio-technological** | Interaction between sociological and mechanical aspects | Business, government, **services** |
 
 ## Software Ecosystems
+
+Contemporary systems use components that belong to different organizations. Nobody controls the whole, but everybody depends on the others. This is why we speak of an *ecosystem*, as in nature.
 
 :::tip[Definition]
 A **software ecosystem** is the set of **software solutions** that enable, support and automate the activities and transactions of the **actors** in a social or business ecosystem, together with the **organizations** that provide these solutions (Bosch, 2009).
@@ -98,6 +129,8 @@ A **software ecosystem** is the set of **software solutions** that enable, suppo
 **Examples**: app stores, the npm/JavaScript ecosystem, cloud platforms, API marketplaces.
 
 ### Design Questions
+
+Without a central authority, components made by strangers must still manage to work together. This raises four questions:
 
 | Question | Meaning |
 | --- | --- |
@@ -110,6 +143,8 @@ For service components, the features to advertise are the **interaction** (inter
 
 ### What Supports an Ecosystem
 
+Part of the answer already exists, in technologies we use every day:
+
 | Element | What it simplifies |
 | --- | --- |
 | **Protocols** (HTTP) | **Access**: consistent APIs |
@@ -121,6 +156,8 @@ For service components, the features to advertise are the **interaction** (inter
 
 ### Semantic Annotations and Profiles
 
+This is how the missing part, the machine-readable descriptions, can be provided.
+
 **Semantic Web Services** tried to solve this, but they proved **too difficult to manage**: they need rare skills and a lot of human effort. The current direction is a simpler format: annotate the properties of a service with a **profile**, a sort of contract attached to it.
 
 | Initiative | What it is |
@@ -130,12 +167,18 @@ For service components, the features to advertise are the **interaction** (inter
 
 A **profile** (RFC 6906) does **not change the meaning** of a resource representation: it lets clients learn about **additional semantics**, such as constraints and conventions, beyond the media type.
 
+:::note[Beyond the slides: what a profile adds]
+A service returns `{"price": 20}`. The **media type** (JSON) tells a program how to *read* the data, but not what it means. A **profile** can add that prices are in euros and include VAT. The data do not change, but now a program can use them correctly.
+:::
+
 - **Where does the information come from?** From informal descriptions in documents, from monitoring and executing services, and from datasets, vocabularies and ontologies. Semantic techniques, such as entity linking and relation extraction, disambiguate the terms.
 - **How are profiles managed?** A profile can itself be a **REST resource**. The HTTP `OPTIONS` method can be used to associate a profile with a service.
 
 The same idea comes back, applied to devices, in the [Thing Description](../14-web-of-things/#thing-description) of the Web of Things.
 
 ## API Economy
+
+In an ecosystem, services are used by other organizations through APIs. At that point an API is no longer only a technical interface: it has an economic value.
 
 :::tip[Definition]
 The **API economy** is the **monetization, exchange and reuse** of digital assets and capabilities through **APIs**: organizations expose data, services and processes so that developers and partners can build new value-added products.
@@ -160,6 +203,8 @@ Free APIs and open data were among its first drivers. Cloud, mobile and social m
 
 A frequent source of confusion: both are "services over the network", but the intent is different.
 
+SOA came first and was designed to integrate systems *inside* a company. APIs open the same capabilities to the *outside*. Almost every row of the table follows from this difference.
+
 | SOA service | API |
 | --- | --- |
 | Consumers are **internal** (and maybe partner) developers | Consumers are **internal and external** developers |
@@ -170,9 +215,17 @@ A frequent source of confusion: both are "services over the network", but the in
 | Optional transactionality and reliability | **Relaxed consistency** |
 | **Extensive contract** between provider and consumer | **Black box** separation, simple contract |
 
+:::note[Beyond the slides: the terms in the table]
+- **SOAP**: a protocol to exchange XML messages between services. **WSDL**: the XML document that describes which operations a service offers and how to call them.
+- **Coarse / fine grained**: one large operation that does a lot (*process the whole order*) or many small ones (*read the order*, *update the address*).
+- **Transactionality**: several operations succeed or fail together. **Relaxed consistency**: data may be out of date for a short time, in exchange for scalability.
+:::
+
 SOA itself is explained in the [next page](../09-microservices/#service-oriented-architecture).
 
 ### From Traditional to Composable Business
+
+If capabilities can be bought and combined through APIs, the way a company works changes too: it *composes* its products instead of building everything.
 
 | | Traditional model | Composable model |
 | --- | --- | --- |
@@ -182,6 +235,8 @@ SOA itself is explained in the [next page](../09-microservices/#service-oriented
 | **Infrastructure** | Dedicated IT investments, contracts and negotiations, people and hand-offs | Cloud: pay-per-use, standard contracts, **DevOps** |
 
 ## Systems of Systems
+
+So far we have combined single services. Now we move up one level: what we combine are **entire systems**, each already complete and useful on its own.
 
 :::tip[Definition]
 A **System of Systems** (SoS) is a collection of **independent, self-contained systems** that interact to create a larger, more complex system, with capabilities **beyond those of the individual systems**.
@@ -193,6 +248,8 @@ A **System of Systems** (SoS) is a collection of **independent, self-contained s
 - Typical of cyber-physical and critical domains: defense, transport, smart cities.
 
 ### The Enterprise as a System of Systems
+
+A single company is also an example. It needs to **remember** what happened (Record), **talk** to people (Engagement), **understand** the data (Insight) and **act** (Automation). Each need has its own kind of system.
 
 In the IBM framework, enterprise IT is made of complementary layers, each a system in its own right, with its own governance, technologies and lifecycle:
 
@@ -211,13 +268,17 @@ Here *SoA* means *Systems of Automation*. Almost everywhere else in the course, 
 
 ### Systems of Record
 
+We start from the oldest layer, the one that all the others rely on for reliable data.
+
 The **traditional enterprise systems** that handle business transactions: financials, order processing, inventory, HR, CRM, supply chain.
 
-- **Databases** are at the center, with OLTP and business intelligence as key drivers.
+- **Databases** are at the center, with OLTP and business intelligence as key drivers. OLTP (*Online Transaction Processing*) means handling many small transactions quickly and reliably, such as payments or orders.
 - The network is seen mainly as a transport mechanism.
 - They are essential to daily operations, must meet **regulatory compliance** and have **high QoS requirements** for performance and availability.
 
 ### Systems of Engagement
+
+Systems of record are reliable, but they are not made for talking to customers. A second layer covers this need.
 
 The term comes from **Geoffrey Moore**: IT should interact with people the way consumer apps do, with **context-rich, immediate and intuitive** experiences. Systems of engagement focus on **people, not processes**, and **complement** the systems of record, they do not replace them.
 
@@ -238,7 +299,13 @@ The term comes from **Geoffrey Moore**: IT should interact with people the way c
 | **Retention** | Permanent | Transient |
 | **Policy focus** | **Security** (protect assets) | **Privacy** (protect users) |
 
+:::note[Beyond the slides: how to read the table]
+Think of a bank. A **transfer** belongs to the system of record: it is a fact, it must be exact, it is kept and only authorized people can access it. A **chat with customer support** belongs to the system of engagement: it is a conversation, it must be immediate and easy to use, and it is hard to search because it is free text. All the rows describe this same contrast.
+:::
+
 ### Systems of Insight
+
+The first two layers produce a lot of data: transactions on one side, interactions on the other. Systems of insight use both to decide what to do. Systems of automation, the fourth layer, can then carry out the decision.
 
 :::tip[Definition]
 A **System of Insight** analyzes data and generates **actionable intelligence** to guide decisions. It **bridges the gap between data and action**.
@@ -275,6 +342,8 @@ Building one requires not only technology:
 
 ### Example: Smart Healthcare
 
+Here are the four layers together in one platform:
+
 | System | In the platform |
 | --- | --- |
 | **Record** | Electronic health records |
@@ -288,6 +357,8 @@ Follow one event. A wearable sends an abnormal heart rate (**engagement** layer,
 
 ## Service Science
 
+In every topic so far, technology was only one part: there were also customers, companies, contracts and business models. Computer science alone does not explain why a service works. Service science studies all these aspects together.
+
 :::tip[Definition]
 **Services Science** is the **interdisciplinary application of science, engineering and management** for the purpose of **improving services** (Paul Horn, IBM Research).
 :::
@@ -300,6 +371,10 @@ A **service system** integrates **people, organizations, technologies and inform
 
 It is a **complex socio-techno-economic system**, connected to other service systems by **value propositions** and **shared information** (language, laws, measures, models). It is both **designed** and shaped by **evolution**.
 
+:::note[Beyond the slides: an example]
+The healthcare platform above is a service system: patients and doctors (people), the hospital (organization), apps and analytics (technology) and health records (information). The value, better care, is **co-created**: without the patient who wears the device and the doctor who acts, the technology is not enough.
+:::
+
 **What Services Science studies**:
 
 - The design, evolution and emergent properties of service systems, and how innovation leads to productivity gains.
@@ -311,6 +386,8 @@ It focuses on services that have **multiple providers and clients**, run in **mu
 **What makes it hard** is that it is **multidisciplinary**: people, technology, organizations and co-creation of value have to be understood together.
 
 ### The T-Shaped Professional
+
+A multidisciplinary field needs people who know one subject well and can also work with experts in the others.
 
 A service science professional works in teams with scientists, engineers, managers and designers. This requires a **T-shaped** profile:
 
